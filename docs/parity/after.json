@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "edit-add-all-dates",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-add-recurrence",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-cancel",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-change-description-moves-filter-to-front",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-change-due",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-change-priority",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-clear-due",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-complete",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-complete-recurring",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-complete-with-custom-done-date",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-create-blank-line",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-create-blank-line-with-due",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-create-blank-set-created-date",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-create-from-checkbox-without-filter",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-checkbox-without-filter-created",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-list-item",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-plain-text",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-no-global-filter",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-dataview-create",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-description-typed-with-filter",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-description-with-tags",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-drops-unresolved-depends-on",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-in-progress-status",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-keeps-id-and-block-link",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-on-completion",
+    "operation": "edit",
+    "diff": "not possible in VaultMate: the VaultMate editor has no on-completion field"
+  },
+  {
+    "id": "edit-preserves-hard-break",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-remove-priority",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-remove-recurrence",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-reschedule-today",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-unchanged-filter-middle",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-unchanged-tags-mixed",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-uncomplete",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "parse-alternate-date-emojis",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-block-link",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-checkbox-multiple-spaces-after-marker",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-custom-statuses",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-all-fields",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-datetime-value",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-dependency-fields",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-emoji-ignored",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-fields-in-emoji-format",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-invalid-last-field",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-mixed-delimiters-comma",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-parentheses",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-dataview-repeated-field",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-duplicate-field-first-wins",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-emoji-field-before-dataview-text",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-empty-description",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-every-emoji-field",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-fields-any-order",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-in-field-area",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-missing",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-non-tag",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-positions",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-substring",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-twice",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-hard-break-spaces",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-hashtag-rules",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-id-and-depends-on",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-indentation",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-invalid-date",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].due: expected \"Invalid date\", actual \"\""
+  },
+  {
+    "id": "parse-list-markers",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-no-global-filter-setting",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-no-space-after-emoji",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-non-task-lines",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-on-completion",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-high",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-highest",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-low",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-lowest",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-medium",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-none",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-recurrence-invalid",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-recurrence-text-normalised",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-recurrence-without-date",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-reminder-time-in-description",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Meeting (@10:30)\", actual \"Meeting\"\n  [1].description: expected \"09:15 Standup\", actual \"Standup\""
+  },
+  {
+    "id": "parse-status-capital-x",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-statuses-default",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-statuses-unknown",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-tags-mixed-with-fields",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-text-after-field-stops-parsing",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-unicode-description",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-variation-selector",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-alternate-emojis-canonicalised",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-canonical-unchanged",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-dataview-order",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-due-scheduled-priority",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-duplicate-field",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-every-field-shuffled",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-extra-spaces",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-global-filter-position-kept",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-hard-break-spaces",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-id-depends-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-invalid-date",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-invalid-recurrence-dropped",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-list-markers-and-indentation",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-no-global-filter",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-non-tasks-unchanged",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-on-completion-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-recurrence-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-reminder-time-kept",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-remove-global-filter-setting",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-tags-mixed-with-fields",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-text-after-field",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-tight-date-gets-space",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-unknown-status-kept",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "set-status-cancel-no-cancelled-date-setting",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-cancel-recurring",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-cancelled-to-done",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-cancelled-to-in-progress",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-cancelled-to-todo",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-dataview-cancel",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-keeps-existing-done-date",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [d] #task Done ✅ 2026-11-01\"\n  actual (1):\n    \"- [x] #task Done ✅ 2026-11-01\"\n"
+  },
+  {
+    "id": "set-status-done-no-done-date-setting",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-on-completion-delete",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-recurring",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-recurring-on-completion-delete",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-to-cancelled",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-to-in-progress",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-done-to-todo",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-in-progress-recurring",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-in-progress-to-cancelled",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-in-progress-to-done",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-in-progress-to-todo",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-not-a-task",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-same-status",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-todo-to-cancelled",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-todo-to-done",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-todo-to-in-progress",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-unknown-symbol",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [?] #task Was done\"\n  actual (1):\n    \"- [ ] #task Was done\"\n"
+  },
+  {
+    "id": "toggle-cancelled-to-todo",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-custom-done-cycle-recurring",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-custom-done-to-custom-todo",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-custom-status-non-task",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-custom-status-on-hold",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-custom-status-question",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-dataview-done",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-dataview-recurring",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-done-date-replaces-nothing-when-setting-off",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-done-non-recurring",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-done-recurring-weekly-global-filter",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-done-undone",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-existing-done-date-on-todo",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-global-filter-middle-recurring",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-global-filter-missing",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-global-filter-missing-undone",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-global-filter-missing-unknown-status",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-hard-break-kept",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-in-progress-to-done",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-list-item-becomes-checkbox",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-no-global-filter",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-numbered-blockquote",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-on-completion-delete-non-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"\"\n  actual (0):\n"
+  },
+  {
+    "id": "toggle-plain-line-becomes-checkbox",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-preserves-markers-indent-blocklink",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-all-dates-shift",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-cancelled-to-todo",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-daily",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-daily-overdue",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-drops-id-depends-blocklink",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-dst-boundary",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-2-months-dec-31",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-2-weekdays",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-2-weeks",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-2-weeks-on-tuesday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-3-days",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-hour",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-january",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-every-monday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-first-monday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-for-count",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-in-progress",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-invalid-rule",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-keeps-created-date-off",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-keeps-priority-tags",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-mon-wed-fri",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-1st-and-15th",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-2nd-tuesday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-last-day",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-last-friday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-on-30th-feb",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-on-31st",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-month-on-the-last-weekday-text",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-monthly",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-monthly-feb-29-leap",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-monthly-jan-31",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-monthly-mar-31",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-next-line",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-no-dates",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-on-completion-delete",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-on-completion-keep",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled-only-scheduled",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled-start-reference",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-scheduled-only",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-set-created-date",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-start-only",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-undo",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-until",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-until-passed",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-week-on-monday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-week-on-sunday-monday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-weekday-from-friday",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-weekly",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-weekly-no-global-filter",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-when-done-daily",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-when-done-month-on-1st",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-when-done-week",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-year-end",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-year-in-march",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-yearly",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-recurring-yearly-feb-29",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-tags-mixed-with-fields",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-unknown-status",
+    "operation": "toggle",
+    "diff": null
+  }
+]

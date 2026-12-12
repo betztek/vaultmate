@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:intl/intl.dart';
 import 'package:obsi/src/core/tasks/task.dart';
 
@@ -13,7 +14,7 @@ status: ${_statusToString(task.status)}
 priority: ${_priorityToString(task.priority)}
 scheduled: ${_formatScheduledDate(task.scheduled, task.scheduledTime)}
 dateCreated: ${_formatDateTime(task.created)}
-dateModified: ${_formatDateTime(DateTime.now())}
+dateModified: ${_formatDateTime(clock.now())}
 tags:
   - ${task.tags.join('\n  - ')}
 ---

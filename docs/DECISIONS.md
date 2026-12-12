@@ -43,3 +43,87 @@ question, decision, reasoning. Reverse any of them by saying which number.
    the until date in the JS engine's local zone, so results depend on the machine's TZ (the
    goldens run in UTC). The port uses UTC dates throughout, which matches the goldens and
    avoids device-dependent output.
+
+## 2026-12-12 (integration)
+
+8. **How does VaultMate's `Task` use the port?** Each Markdown task line is parsed by the port
+   (`TasksTask.fromLine`); VaultMate's fields are derived from it and the parse is kept on the
+   task (`Task.tasksTask`). On write only the fields the user changed are applied, and the line
+   is written by the port, so everything else (global filter and tag positions, list marker,
+   indentation, block link, ids, unknown text) stays byte for byte. The UI code didn't need to
+   change. `lib/src/core/tasks/tasks_bridge.dart`.
+
+9. **Which Tasks behaviour does a save follow?** The task editor's save follows Tasks' Create or
+   edit task modal (`EditableTask`): the global filter goes to the front, a status change there
+   sets done/cancelled dates and creates the next occurrence, unresolved ⛔ ids are dropped.
+   Swipe actions (schedule today/tomorrow, remove from today) change only that date, like
+   Tasks' date context menu.
+
+10. **Checkbox and status picker.** Tapping the checkbox is Tasks' toggle (status cycle,
+    done date, next occurrence, 🏁). `TaskManager.setStatus` is Tasks' set-status. The done
+    date moved out of `InboxTasksCubit` into `TaskManager` (it used to be set in the UI, so
+    only taps from the inbox got one). TaskNotes keep their old path.
+
+11. **Status mapping.** Tasks' status types map to VaultMate's four: ON_HOLD and EMPTY show
+    as Todo, NON_TASK as Cancelled. Picking a status keeps the current symbol if its type
+    already matches, else writes the first registered status of that type (built-ins first).
+    Custom-status picking is #11.
+
+12. **VaultMate's time extensions.** `(@HH:mm)`, Reminder's `(@YYYY-MM-DD HH:mm)` and a
+    leading `HH:mm ` stay in the Tasks description (Tasks sees them as text); VaultMate reads
+    the time from there for notifications and hides it from the shown description. Changing
+    only the time edits the token in place. `⏳ 2026-01-01 10:00` is no longer read as a
+    scheduled date-time: Tasks doesn't read it and VaultMate never wrote it. Dataview
+    date-times (`[scheduled:: 2023-04-14T10:20:00]`) likewise stay text, as in Tasks.
+
+13. **Tags typed in the editor.** Kept where they were typed; tags added as chips are
+    appended. (VaultMate used to move every tag after the description.)
+
+14. **Lines Tasks doesn't treat as tasks.** Tasks' toggle command and modal accept any line;
+    VaultMate lists only lines that are tasks under the global filter, like Tasks' query
+    results. Those parity cases are listed as divergences, not fixed.
+
+15. **🏁 delete on a checkbox tap removes the line,** as clicking a checkbox in Tasks does
+    (`replaceTaskWithTasks` with no tasks). Tasks' toggle command leaves an empty line instead.
+
+16. **Impossible dates** (`📅 2026-02-30`, which Tasks reads as "Invalid date") show as no date
+    in VaultMate. The line keeps the original text on write unless the user sets that date.
+
+17. **Tasks settings come from the vault.** `loadTasks` reads
+    `.obsidian/plugins/<id>/data.json`, preferring the enabled plugin, the owner's fork
+    (`obsidian-tasks-jb`) before official Tasks. Used: task format, removeGlobalFilter, created/
+    done/cancelled date settings, recurrence placement, removeScheduledDateOnRecurrence, the
+    status registry. The global filter stays VaultMate's own setting (explicit, and the widget
+    reads it). A settings change forces a full reload. Only the default `.obsidian` config
+    folder is looked at.
+
+18. **Emoji vs Dataview.** With Tasks settings in the vault, lines are read in Tasks' configured
+    format only, exactly as Tasks reads them. Without them (Tasks not installed), VaultMate's
+    old per-line detection stays: a line with no fields in emoji format is tried as Dataview,
+    and written back in the format it was read in.
+
+19. **Existing tests changed to Tasks behaviour** (each has a comment naming the oracle case):
+    `markdown_parser_test.dart`: `[X]` is Todo; Dataview date-time stays text; id/dependsOn/
+    onCompletion are fields; comma separator dropped; first repeated value wins; an invalid
+    last field stops parsing; emoji-then-Dataview line (renamed, plus a strict-settings
+    variant). `task_manager_unit_test.dart`: a new recurring task saved as done gets its next
+    occurrence; the next occurrence gets no ➕ with "Set created date" off; the global filter
+    is prepended. The 7 parser lines were added to Tasks-parity as oracle cases first
+    (Tasks-parity PR #4); results matched the port.
+
+20. **TDD deviation.** The port was written against the goldens (red: the whole suite, green:
+    208/208), but the integration code was written before its own tests
+    (`test/tasks_bridge_test.dart`, `vaultmate_parity_test.dart`). Logged rather than redone.
+
+21. **Writing when the file changed.** A write first checks the task's line still reads as it
+    did; if it moved, the same line is looked up elsewhere in the file; if it's gone, the write
+    is refused with an error instead of overwriting (Tasks does the same check).
+
+22. **New tasks** are still appended (or inserted at the save marker) with a blank separator
+    line, as before; only the line itself now comes from the port.
+
+23. **Home-screen widget (Kotlin)** still completes tasks with its own logic (#6, deferred:
+    the owner doesn't use the widget). It now diverges from the app more than before.
+
+24. **Formatting.** New files are `dart format`ted; existing upstream files keep their
+    formatting and only carry the actual change, so upstream merges into `jb` stay clean.

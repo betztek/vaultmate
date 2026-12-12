@@ -1,3 +1,4 @@
+import 'package:obsi/src/core/tasks/obsidian_tasks/tasks_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:obsi/src/core/tasks/parsers/markdown_parser.dart';
 import 'package:obsi/src/core/tasks/parsers/parser.dart';
@@ -25,12 +26,14 @@ void main() {
         expect(tasks[0].description, 'Completed task');
       });
 
+      // Obsidian Tasks: [X] is not a registered status, so it is an unknown
+      // status of type TODO (Tasks-parity case parse-status-capital-x).
       test('should parse task with X marker', () {
         const content = '- [X] Task with capital X';
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].status, TaskStatus.done);
+        expect(tasks[0].status, TaskStatus.todo);
         expect(tasks[0].description, 'Task with capital X');
       });
 
@@ -355,26 +358,35 @@ Final text line''';
         expect(tasks[0].done, DateTime(2023, 4, 17));
       });
 
-      test('should mark scheduledTime when Dataview scheduled has time', () {
+      // Obsidian Tasks: a date-time is not a Tasks date, so the field stays
+      // in the description (Tasks-parity case parse-dataview-datetime-value).
+      test('should not read a Dataview date-time as scheduled', () {
         const content =
             '- [ ] Dataview scheduled time task [scheduled:: 2023-04-14T10:20:00]';
 
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].scheduled, DateTime(2023, 4, 14, 10, 20, 1));
-        expect(tasks[0].scheduledTime, true);
+        expect(tasks[0].scheduled, isNull);
+        expect(tasks[0].scheduledTime, false);
+        expect(tasks[0].description,
+            'Dataview scheduled time task [scheduled:: 2023-04-14T10:20:00]');
       });
 
-      test('should keep unsupported Dataview fields in description', () {
+      // Obsidian Tasks: id, dependsOn and onCompletion are Tasks fields; they
+      // are kept on the line but not shown in the description
+      // (Tasks-parity case parse-dataview-dependency-fields).
+      test('should read id, dependsOn and onCompletion as Tasks fields', () {
         const content =
             '- [ ] Dataview with unsupported fields [id:: dcf64c] [dependsOn:: dcf64c,0h17ye] [onCompletion:: delete]';
 
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].description,
-            'Dataview with unsupported fields [id:: dcf64c] [dependsOn:: dcf64c,0h17ye] [onCompletion:: delete]');
+        expect(tasks[0].description, 'Dataview with unsupported fields');
+        expect(tasks[0].tasksTask!.id, 'dcf64c');
+        expect(tasks[0].tasksTask!.dependsOn, ['dcf64c', '0h17ye']);
+        expect(tasks[0].tasksTask!.onCompletion, 'delete');
       });
 
       test('should parse supported Dataview fields with mixed delimiters', () {
@@ -384,13 +396,17 @@ Final text line''';
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].description, 'Mixed delimiters ,');
+        // Obsidian Tasks drops the comma separator too
+        // (Tasks-parity case parse-dataview-mixed-delimiters-comma).
+        expect(tasks[0].description, 'Mixed delimiters');
         expect(tasks[0].created, DateTime(2024, 1, 10));
         expect(tasks[0].due, DateTime(2024, 1, 12));
         expect(tasks[0].recurrenceRule, 'every week');
       });
 
-      test('should use last Dataview value when same supported field repeats',
+      // Obsidian Tasks reads fields from the end, so the first value wins
+      // (Tasks-parity case parse-dataview-repeated-field).
+      test('should use first Dataview value when same supported field repeats',
           () {
         const content =
             '- [ ] Repeated due [due:: 2024-05-01] [due:: 2024-05-10]';
@@ -398,35 +414,54 @@ Final text line''';
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].due, DateTime(2024, 5, 10));
+        expect(tasks[0].due, DateTime(2024, 5, 1));
       });
 
-      test('should ignore invalid Dataview values and keep parsable ones', () {
+      // Obsidian Tasks stops reading fields at the first value it can't
+      // parse from the end (Tasks-parity case parse-dataview-invalid-last-field).
+      test('should stop at an invalid Dataview value at the end', () {
         const content =
-            '- [ ] Invalid values [due:: invalid] [scheduled:: 2024-04-14T09:30:00] [priority:: unknown]';
+            '- [ ] Invalid values [due:: invalid] [scheduled:: 2024-04-14] [priority:: unknown]';
 
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
         expect(tasks[0].due, isNull);
-        expect(tasks[0].scheduled, DateTime(2024, 4, 14, 9, 30, 1));
-        expect(tasks[0].scheduledTime, true);
+        expect(tasks[0].scheduled, isNull);
         expect(tasks[0].priority, TaskPriority.normal);
       });
 
-      test('should not parse Dataview fields when emoji metadata is present',
-          () {
+      // In emoji format Obsidian Tasks reads no fields here: the trailing
+      // Dataview text stops it before 📅 (Tasks-parity case
+      // parse-emoji-field-before-dataview-text). Without Tasks settings
+      // VaultMate then tries Dataview format for the line, which reads the
+      // trailing fields and leaves 📅 in the description.
+      test('should read trailing Dataview fields when emoji finds none', () {
         const content =
             '- [ ] Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]';
 
         final tasks = Parser.parseTasks('test.md', content);
 
         expect(tasks.length, 1);
-        expect(tasks[0].due, DateTime(2024, 3, 20));
+        expect(tasks[0].due, isNull);
+        expect(tasks[0].priority, TaskPriority.highest);
+        expect(tasks[0].recurrenceRule, 'every day');
+        expect(tasks[0].description, 'Emoji wins 📅 2024-03-20');
+      });
+
+      test('should read emoji only when Tasks settings say emoji', () {
+        const content =
+            '- [ ] Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]';
+
+        final tasks = Parser.parseTasks('test.md', content,
+            tasksSettings: TasksSettings());
+
+        expect(tasks.length, 1);
+        expect(tasks[0].due, isNull);
         expect(tasks[0].priority, TaskPriority.normal);
         expect(tasks[0].recurrenceRule, isNull);
         expect(tasks[0].description,
-            'Emoji wins [priority:: highest] [repeat:: every day]');
+            'Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]');
       });
     });
 

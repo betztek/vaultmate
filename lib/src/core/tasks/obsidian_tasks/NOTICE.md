@@ -1,7 +1,7 @@
 # Port of Obsidian Tasks task-line logic
 
 The Dart code in this directory is a port of the task-line logic of
-[Obsidian Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) 8.6.0
+[Obsidian Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) 8.6.0 (its task-line logic is unchanged in 8.7.0; verified against 8.7.0 goldens)
 (MIT licence, Copyright (c) 2021 Martin Schenck and Clare Macrae) and of the parts
 of [rrule.js](https://github.com/jkbrzt/rrule) 2.8.1 that Tasks uses
 (BSD licence, Copyright 2010 Jakub Roztocil and Lars Schoning). Both licences permit

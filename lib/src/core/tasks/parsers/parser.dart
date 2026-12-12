@@ -1,5 +1,6 @@
 import 'package:logger/logger.dart';
 import 'package:obsi/src/core/storage/storage_interfaces.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/tasks_settings.dart';
 import 'package:obsi/src/core/tasks/parsers/markdown_parser.dart';
 import 'package:obsi/src/core/tasks/parsers/task_note_parser.dart';
 import 'package:obsi/src/core/tasks/task.dart';
@@ -7,17 +8,29 @@ import 'package:obsi/src/core/tasks/task_parser.dart';
 
 abstract class Parser {
   static Future<List<Task>> readTasks(TasksFile file,
-      {fileNumber = 0, String taskFilter = ""}) async {
+      {fileNumber = 0,
+      String taskFilter = "",
+      TasksSettings? tasksSettings,
+      bool? autoDetectFormat}) async {
     var content = await file.readAsString();
 
     return _getParser(content).internalParseTasks(file.path, content,
-        fileNumber: fileNumber, taskFilter: taskFilter);
+        fileNumber: fileNumber,
+        taskFilter: taskFilter,
+        tasksSettings: tasksSettings,
+        autoDetectFormat: autoDetectFormat ?? tasksSettings == null);
   }
 
   static List<Task> parseTasks(String fileName, String content,
-      {int fileNumber = 0, String taskFilter = ""}) {
+      {int fileNumber = 0,
+      String taskFilter = "",
+      TasksSettings? tasksSettings,
+      bool? autoDetectFormat}) {
     return _getParser(content).internalParseTasks(fileName, content,
-        fileNumber: fileNumber, taskFilter: taskFilter);
+        fileNumber: fileNumber,
+        taskFilter: taskFilter,
+        tasksSettings: tasksSettings,
+        autoDetectFormat: autoDetectFormat ?? tasksSettings == null);
   }
 
   static Parser _getParser(String content) {
@@ -36,6 +49,13 @@ abstract class Parser {
     return MarkdownParser();
   }
 
+  /// [tasksSettings]: Obsidian Tasks settings for Markdown task lines; its
+  /// global filter is replaced by [taskFilter]. [autoDetectFormat]: a line
+  /// with no fields in the configured format (emoji or Dataview) is read in
+  /// the other one, for vaults without Tasks settings (see TaskManager).
   List<Task> internalParseTasks(String fileName, String content,
-      {int fileNumber = 0, String taskFilter = ""});
+      {int fileNumber = 0,
+      String taskFilter = "",
+      TasksSettings? tasksSettings,
+      bool autoDetectFormat = false});
 }

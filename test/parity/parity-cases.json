@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "tasks_version": "8.6.0",
-  "tasks_commit": "d37646b67cae0329234e73cbd3478661da2383af",
+  "tasks_version": "8.7.0",
+  "tasks_commit": "5fd7cbd948913e5a20c026ea27dc9b414cecfed2",
   "cases": [
     {
       "id": "edit-add-all-dates",
@@ -2477,6 +2477,115 @@
       }
     },
     {
+      "id": "parse-dataview-datetime-value",
+      "description": "Dataview format: a date with a time (2023-04-14T10:20:00) is not a Tasks date; it stays in the description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "dataview",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Timed [scheduled:: 2023-04-14T10:20:00]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Timed [scheduled:: 2023-04-14T10:20:00]",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": null,
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-dependency-fields",
+      "description": "Dataview format: id, dependsOn and onCompletion are Tasks fields, not description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "dataview",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Deps [id:: dcf64c] [dependsOn:: dcf64c,0h17ye] [onCompletion:: delete]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Deps",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": null,
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "delete",
+            "id": "dcf64c",
+            "dependsOn": [
+              "dcf64c",
+              "0h17ye"
+            ],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
       "id": "parse-dataview-emoji-ignored",
       "description": "In Dataview format, emoji fields are plain description text.",
       "operation": "parse",
@@ -2583,6 +2692,112 @@
       }
     },
     {
+      "id": "parse-dataview-invalid-last-field",
+      "description": "Dataview format: an invalid value at the end stops field parsing.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "dataview",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Invalid values [due:: invalid] [scheduled:: 2024-04-14] [priority:: unknown]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Invalid values [due:: invalid] [scheduled:: 2024-04-14] [priority:: unknown]",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": null,
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-mixed-delimiters-comma",
+      "description": "Dataview format: fields separated by a comma and mixing [] and ().",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "dataview",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Mixed delimiters [created:: 2024-01-10], (due:: 2024-01-12) [repeat:: every week]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Mixed delimiters",
+            "priority": "none",
+            "dates": {
+              "created": "2024-01-10",
+              "start": null,
+              "scheduled": null,
+              "due": "2024-01-12",
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": "every week",
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
       "id": "parse-dataview-parentheses",
       "description": "Dataview format accepts (field:: value) as well as [field:: value].",
       "operation": "parse",
@@ -2636,6 +2851,59 @@
       }
     },
     {
+      "id": "parse-dataview-repeated-field",
+      "description": "Dataview format: the same field twice.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "dataview",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Repeated due [due:: 2024-05-01] [due:: 2024-05-10]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Repeated due",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": "2024-05-01",
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
       "id": "parse-duplicate-field-first-wins",
       "description": "When a field appears twice at the end, both are consumed and the earlier one wins.",
       "operation": "parse",
@@ -2674,6 +2942,59 @@
               "start": null,
               "scheduled": null,
               "due": "2026-11-20",
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-emoji-field-before-dataview-text",
+      "description": "Emoji format: trailing Dataview-style text stops field parsing, so the 📅 before it is description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "tasksPluginEmoji",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [ ] Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": " ",
+              "name": "Todo",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": null,
               "done": null,
               "cancelled": null
             },
@@ -4890,6 +5211,59 @@
               "nextStatusSymbol": "x"
             },
             "description": "#task Time after date ⏳ 2026-11-20 10:00",
+            "priority": "none",
+            "dates": {
+              "created": null,
+              "start": null,
+              "scheduled": null,
+              "due": null,
+              "done": null,
+              "cancelled": null
+            },
+            "scheduledDateIsInferred": false,
+            "recurrence": null,
+            "onCompletion": "",
+            "id": "",
+            "dependsOn": [],
+            "tags": [],
+            "blockLink": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-status-capital-x",
+      "description": "[X] is not a registered status by default: an unknown status of type TODO.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "removeGlobalFilter": false,
+        "taskFormat": "tasksPluginEmoji",
+        "recurrenceOnNextLine": false,
+        "removeScheduledDateOnRecurrence": false,
+        "setCreatedDate": false,
+        "setDoneDate": true,
+        "setCancelledDate": true,
+        "customStatuses": []
+      },
+      "input": {
+        "lines": [
+          "- [X] Task with capital X"
+        ]
+      },
+      "expected": {
+        "tasks": [
+          {
+            "indentation": "",
+            "listMarker": "-",
+            "status": {
+              "symbol": "X",
+              "name": "Unknown",
+              "type": "TODO",
+              "nextStatusSymbol": "x"
+            },
+            "description": "Task with capital X",
             "priority": "none",
             "dates": {
               "created": null,

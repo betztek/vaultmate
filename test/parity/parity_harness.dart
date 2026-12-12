@@ -4,8 +4,29 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/obsidian_tasks.dart';
 
 const supportedSchemaVersions = {1};
+
+/// A case's settings (CASE-FORMAT.md §2) as Tasks settings.
+TasksSettings settingsFor(Map<String, dynamic> s) {
+  final custom = (s['customStatuses'] as List? ?? const [])
+      .map((e) => (e as List).cast<String>())
+      .map((e) => Status(e[0], e[1], e[2], false, statusTypeFromName(e[3])))
+      .toList();
+  return TasksSettings(
+    globalFilter: s['globalFilter'] as String,
+    removeGlobalFilter: s['removeGlobalFilter'] as bool,
+    taskFormat: s['taskFormat'] as String,
+    recurrenceOnNextLine: s['recurrenceOnNextLine'] as bool,
+    removeScheduledDateOnRecurrence:
+        s['removeScheduledDateOnRecurrence'] as bool,
+    setCreatedDate: s['setCreatedDate'] as bool,
+    setDoneDate: s['setDoneDate'] as bool,
+    setCancelledDate: s['setCancelledDate'] as bool,
+    statusRegistry: StatusRegistry(custom: custom),
+  );
+}
 
 /// The parsed goldens file.
 class Goldens {

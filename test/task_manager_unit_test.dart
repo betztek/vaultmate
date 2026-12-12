@@ -427,8 +427,12 @@ some text could be here
       await manager.saveTask(task, filePath: fullFileName);
 
       await manager.loadTasks(fileDirectory);
-      expect(manager.tasks[0].status, equals(TaskStatus.done));
-      expect(manager.tasks[0].recurrenceRule, equals("every day"));
+      // Obsidian Tasks' Create task modal: a new recurring task saved as
+      // done gets its next occurrence (above it), like completing it.
+      expect(manager.tasks.length, equals(2));
+      expect(manager.tasks[0].status, equals(TaskStatus.todo));
+      expect(manager.tasks[1].status, equals(TaskStatus.done));
+      expect(manager.tasks[1].recurrenceRule, equals("every day"));
     });
 
     test('create recurent task in file', () async {
@@ -437,8 +441,10 @@ some text could be here
 
       await storage.getFile('test.md').writeAsString('**Header of test note**');
 
+      // Saved as todo: saving a new task as done would already create the
+      // next occurrence (see 'create task in file').
       var task = Task("some test task",
-          status: TaskStatus.done,
+          status: TaskStatus.todo,
           created: DateTime(2024, 04, 05),
           scheduled: DateTime(2024, 04, 06),
           recurranceRule: "every day");
@@ -455,9 +461,11 @@ some text could be here
       expect(manager.tasks[1].scheduled, equals(DateTime(2024, 04, 06)));
 
       expect(manager.tasks[0].status, equals(TaskStatus.todo));
-      var today = DateTime.now();
-      expect(manager.tasks[0].created,
-          equals(DateTime(today.year, today.month, today.day)));
+      expect(manager.tasks[0].scheduled, equals(DateTime(2024, 04, 07)));
+      // Obsidian Tasks with "Set created date" off (its default) writes no ➕
+      // on the next occurrence (Tasks-parity case
+      // toggle-recurring-keeps-created-date-off); VaultMate used to set today.
+      expect(manager.tasks[0].created, isNull);
       expect(manager.tasks[0].scheduled, equals(DateTime(2024, 04, 07)));
       expect(manager.tasks[0].recurrenceRule, equals("every day"));
     });
@@ -783,7 +791,8 @@ some text could be here
       expect(manager.allTags, isNot(contains('work')));
       // Read the file content to verify filter tag was added
       var fileContent = await storage.getFile('/test.md').readAsString();
-      expect(fileContent, contains('new task without filter tag #work'));
+      // Obsidian Tasks' Create task modal puts the global filter first.
+      expect(fileContent, contains('#work new task without filter tag'));
     });
 
     test('saving new task with #tag', () async {

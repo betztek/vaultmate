@@ -1,56 +1,30 @@
-//import 'package:dart_markdown/dart_markdown.dart';
+import 'package:clock/clock.dart';
 import 'package:logger/logger.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/obsidian_tasks.dart';
 import 'package:obsi/src/core/tasks/parsers/parser.dart';
 import 'package:obsi/src/core/tasks/task.dart';
-import 'package:obsi/src/core/tasks/task_parser.dart';
 import 'package:obsi/src/core/tasks/task_source.dart';
+import 'package:obsi/src/core/tasks/tasks_bridge.dart';
 
+/// Reads task lines from a Markdown note with Obsidian Tasks' own rules
+/// (Task.fromLine in the port): a line is a task if Tasks would treat it as
+/// one under the global filter.
 class MarkdownParser extends Parser {
   MarkdownParser();
 
   @override
   List<Task> internalParseTasks(String fileName, String content,
-      {int fileNumber = 0, String taskFilter = ""}) {
+      {int fileNumber = 0,
+      String taskFilter = "",
+      TasksSettings? tasksSettings,
+      bool autoDetectFormat = false}) {
     Logger().i("Parsing markdown: $fileName");
-    return _parseTasksByPattern(content,
-        fileNumber: fileNumber, fileName: fileName, taskFilter: taskFilter);
-  }
-
-  int _skipSpaces(int i, String content) {
-    while (i < content.length && (content[i] == ' ' || content[i] == '\t')) {
-      i++;
-    }
-    return i;
-  }
-
-  int _skipLine(int i, String content) {
-    while (i < content.length && content[i] != '\n') {
-      i++;
-    }
-    if (i < content.length) {
-      i++;
-    }
-    return i;
-  }
-
-  /// Validates if a character is a valid task completion marker
-  bool _isValidCompletionMarker(String char) {
-    return char != ' ';
-    //char == 'x' || char == 'X' || char == '✓' || char == '✗';
-  }
-
-  /// Removes task filter from content with proper validation
-  String _removeTaskFilter(String content, String filter) {
-    if (filter.isEmpty) {
-      return content;
-    }
-
-    // Only remove filter if it exists in the content
-    if (content.contains(filter)) {
-      return content.replaceFirst(filter, '');
-    }
-
-    return content;
+    final settings =
+        (tasksSettings ?? TasksSettings()).copyWith(globalFilter: taskFilter);
+    return _parseTasks(content, settings,
+        fileNumber: fileNumber,
+        fileName: fileName,
+        autoDetectFormat: autoDetectFormat);
   }
 
   /// Counts the width of the whitespace between [start] and [end] (exclusive),
@@ -65,111 +39,82 @@ class MarkdownParser extends Parser {
     return width;
   }
 
-  /// Parses tasks directly from string content character by character
-  /// Looks for task patterns: - [, * [, + [ followed by status and content
-  List<Task> _parseTasksByPattern(String content,
-      {int fileNumber = 0, String fileName = "", String taskFilter = ""}) {
-    List<Task> tasks = [];
-    int i = 0;
+  static bool _hasNoFields(TasksTask t) =>
+      t.priority == Priority.none &&
+      t.createdDate == null &&
+      t.startDate == null &&
+      t.scheduledDate == null &&
+      t.dueDate == null &&
+      t.doneDate == null &&
+      t.cancelledDate == null &&
+      t.recurrence == null &&
+      t.onCompletion.isEmpty &&
+      t.id.isEmpty &&
+      t.dependsOn.isEmpty;
+
+  List<Task> _parseTasks(String content, TasksSettings settings,
+      {int fileNumber = 0,
+      String fileName = "",
+      bool autoDetectFormat = false}) {
+    final other = settings.copyWith(
+        taskFormat: settings.isDataview ? 'tasksPluginEmoji' : 'dataview');
+    final List<Task> tasks = [];
     // Tracks the nesting stack for this file only: a task's parent is the
     // nearest preceding task (in source order) with a strictly lower
     // indentWidth. See contracts/depth_computation_contract.md.
-    final List<(int, Task)> depthStack = [];
+    // Entries: (indentWidth, depth, TaskSource.id) of every task line,
+    // with or without the global filter.
+    final List<(int, int, int)> depthStack = [];
+    final today = TaskDate.fromDateTime(clock.now());
 
-    while (i < content.length) {
-      //print("Processing offset $i");
-      String taskContent = '';
-      TaskStatus taskStatus = TaskStatus.todo;
-      int lineStart = i;
-      i = _skipSpaces(i, content);
-      int taskOffset = i;
-      int indentWidth = _indentWidth(content, lineStart, taskOffset);
+    var lineStart = 0;
+    while (lineStart <= content.length) {
+      var nextLine = content.indexOf('\n', lineStart);
+      if (nextLine < 0) nextLine = content.length;
+      // A CRLF file: the \r is not part of the task line.
+      final lineEnd = nextLine > lineStart && content[nextLine - 1] == '\r'
+          ? nextLine - 1
+          : nextLine;
+      final line = content.substring(lineStart, lineEnd);
 
-      // Check for task marker (-, *, +) with bounds checking
-      if (i < content.length &&
-          (content[i] == '-' || content[i] == '*' || content[i] == '+')) {
-        i++;
+      if (TaskRegularExpressions.taskRegex.hasMatch(line)) {
+        var offset = lineStart;
+        while (offset < lineEnd &&
+            (content[offset] == ' ' || content[offset] == '\t')) {
+          offset++;
+        }
+        final indentWidth = _indentWidth(content, lineStart, offset);
+        final source =
+            TaskSource(fileNumber, fileName, offset, lineEnd - offset);
 
-        // Check for space after marker
-        if (i < content.length && content[i] == ' ') {
-          i++;
+        // Resolve depth/parent before the global-filter check, so a task
+        // line without the filter still anchors the stack for its children.
+        while (depthStack.isNotEmpty && depthStack.last.$1 >= indentWidth) {
+          depthStack.removeLast();
+        }
+        final parent = depthStack.isNotEmpty ? depthStack.last : null;
+        final depth = parent == null ? 0 : parent.$2 + 1;
+        depthStack.add((indentWidth, depth, source.id));
 
-          // Check for opening bracket
-          if (i < content.length && content[i] == '[') {
-            i++;
-
-            // Check task status with proper validation
-            if (i < content.length) {
-              if (content[i] == ' ') {
-                taskStatus = TaskStatus.todo;
-                i++;
-              } else if (_isValidCompletionMarker(content[i])) {
-                taskStatus = TaskStatus.done;
-                i++;
-              } else {
-                // Invalid marker, skip this line
-                i = _skipLine(i, content);
-                continue;
-              }
-            } else {
-              i = _skipLine(i, content);
-              continue;
-            }
-
-            // Check for closing bracket
-            if (i < content.length && content[i] == ']') {
-              i++;
-            } else {
-              // Invalid task format, skip to next line
-              i = _skipLine(i, content);
-              continue;
-            }
-
-            // Skip spaces after bracket
-            i = _skipSpaces(i, content);
-
-            // Read task content until end of line
-            while (i < content.length && content[i] != '\n') {
-              taskContent += content[i];
-              i++;
-            }
-
-            // Fix: Calculate correct task length
-            int taskLength = i - taskOffset;
-
-            // Fix: Properly handle task filter removal
-            var contentWithoutFilter =
-                _removeTaskFilter(taskContent, taskFilter);
-
-            // Resolve this task's depth/parent from the stack before the
-            // filter check below, so a task excluded by taskFilter still
-            // correctly anchors the stack for any of its children that do
-            // pass the filter - a child's depth must not depend on whether
-            // its ancestors happen to also match the filter.
-            while (depthStack.isNotEmpty && depthStack.last.$1 >= indentWidth) {
-              depthStack.removeLast();
-            }
-            final newTask = TaskParser().build(contentWithoutFilter,
-                status: taskStatus,
-                taskSource: TaskSource(
-                    fileNumber, fileName, taskOffset, taskLength));
-            if (depthStack.isNotEmpty) {
-              newTask.depth = depthStack.last.$2.depth + 1;
-              newTask.parentTaskId = depthStack.last.$2.taskSource!.id;
-            }
-            depthStack.add((indentWidth, newTask));
-
-            // if taskFilter is empty or task contains filter then add task
-            if (taskFilter.isEmpty ||
-                (taskFilter.isNotEmpty &&
-                    contentWithoutFilter.length < taskContent.length)) {
-              tasks.add(newTask);
-              //print("Added task: ${tasks.last}");
-            }
+        var tasksTask = TasksTask.fromLine(line, settings, today: today);
+        var format = settings;
+        if (autoDetectFormat && tasksTask != null && _hasNoFields(tasksTask)) {
+          final alt = TasksTask.fromLine(line, other, today: today);
+          if (alt != null && !_hasNoFields(alt)) {
+            tasksTask = alt;
+            format = other;
           }
         }
+        if (tasksTask != null) {
+          final task = taskFromTasks(tasksTask, format, taskSource: source);
+          task.tasksFormat = format.taskFormat;
+          task.depth = depth;
+          task.parentTaskId = parent?.$3;
+          tasks.add(task);
+        }
       }
-      i = _skipLine(i, content);
+      if (nextLine == content.length) break;
+      lineStart = nextLine + 1;
     }
     return tasks;
   }

@@ -193,15 +193,25 @@ class InboxTasksCubit extends Cubit<InboxTasksState> {
     });
   }
 
+  /// Sets [status] as Obsidian Tasks does (done/cancelled dates, next
+  /// occurrence); TaskManager handles the dates.
   Future changeTaskStatus(Task task, TaskStatus status) async {
-    if (status == TaskStatus.done) {
-      task.done = DateTime.now();
-    } else {
-      task.done = null;
+    try {
+      await _taskManager.setStatus(task, status);
+    } catch (e) {
+      Logger().e('Could not change task status', error: e);
     }
-
-    _taskManager.setStatus(task, status);
     // TODO need to optimize because this method go through ALL tasks and rescheduled notifications instead of remove only one notification for this task
+    _scheduleNotifications(_tasks);
+  }
+
+  /// The task's checkbox: the next status in Obsidian Tasks' status cycle.
+  Future toggleTaskStatus(Task task) async {
+    try {
+      await _taskManager.toggleTask(task);
+    } catch (e) {
+      Logger().e('Could not toggle task', error: e);
+    }
     _scheduleNotifications(_tasks);
   }
 

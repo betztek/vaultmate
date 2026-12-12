@@ -1,4 +1,5 @@
 import 'package:logger/logger.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/tasks_settings.dart';
 import 'package:obsi/src/core/tasks/parsers/parser.dart';
 import 'package:obsi/src/core/tasks/task.dart';
 import 'package:obsi/src/core/tasks/task_source.dart';
@@ -10,7 +11,10 @@ class TaskNoteParser extends Parser {
 
   @override
   List<Task> internalParseTasks(String fileName, String content,
-      {int fileNumber = 0, String taskFilter = ""}) {
+      {int fileNumber = 0,
+      String taskFilter = "",
+      TasksSettings? tasksSettings,
+      bool autoDetectFormat = false}) {
     Logger().i("Parsing task note: $fileName");
     Task? task = parseTaskNote(fileName, content,
         fileNumber: fileNumber, taskFilter: taskFilter);

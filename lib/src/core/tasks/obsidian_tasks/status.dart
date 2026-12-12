@@ -62,6 +62,14 @@ class StatusRegistry {
     }
   }
 
+  /// The registry as StatusSettings.applyToStatusRegistry builds it from the
+  /// plugin's settings: exactly [statuses], in order, duplicates ignored.
+  StatusRegistry.fromStatuses(List<Status> statuses) {
+    for (final s in statuses) {
+      add(s);
+    }
+  }
+
   List<Status> get registeredStatuses => List.unmodifiable(_statuses);
 
   /// Mirrors StatusRegistry.add: a symbol already registered is ignored.

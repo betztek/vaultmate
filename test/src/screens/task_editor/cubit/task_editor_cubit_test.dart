@@ -13,7 +13,8 @@ class FakeTaskManager extends Fake implements TaskManager {
   Future saveTask(Task task,
       {String? filePath,
       String? saveMarker,
-      bool dataViewDefaultMarkdownFormat = false}) async {
+      bool dataViewDefaultMarkdownFormat = false,
+      bool viaEditor = false}) async {
     lastSavedFilePath = filePath;
   }
 }

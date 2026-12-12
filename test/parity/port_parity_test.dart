@@ -6,25 +6,6 @@ import 'package:obsi/src/core/tasks/obsidian_tasks/obsidian_tasks.dart';
 
 import 'parity_harness.dart';
 
-TasksSettings settingsFor(Map<String, dynamic> s) {
-  final custom = (s['customStatuses'] as List? ?? const [])
-      .map((e) => (e as List).cast<String>())
-      .map((e) => Status(e[0], e[1], e[2], false, statusTypeFromName(e[3])))
-      .toList();
-  return TasksSettings(
-    globalFilter: s['globalFilter'] as String,
-    removeGlobalFilter: s['removeGlobalFilter'] as bool,
-    taskFormat: s['taskFormat'] as String,
-    recurrenceOnNextLine: s['recurrenceOnNextLine'] as bool,
-    removeScheduledDateOnRecurrence:
-        s['removeScheduledDateOnRecurrence'] as bool,
-    setCreatedDate: s['setCreatedDate'] as bool,
-    setDoneDate: s['setDoneDate'] as bool,
-    setCancelledDate: s['setCancelledDate'] as bool,
-    statusRegistry: StatusRegistry(custom: custom),
-  );
-}
-
 /// Same shape as Tasks-parity generator/taskFields.ts.
 Map<String, dynamic>? fieldsOf(TasksTask? t) {
   if (t == null) return null;
