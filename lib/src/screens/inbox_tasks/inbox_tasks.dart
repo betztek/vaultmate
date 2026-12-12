@@ -726,8 +726,7 @@ class InboxTasks extends StatelessWidget with WidgetsBindingObserver {
         onToggleCollapse: onToggleCollapse,
         taskDonePressed: (bool? res) {
       if (res != null) {
-        _inboxTaskCubit.changeTaskStatus(
-            task, res == true ? TaskStatus.done : TaskStatus.todo);
+        _inboxTaskCubit.toggleTaskStatus(task);
       }
     }, editTaskPressed: () {
       Navigator.push(

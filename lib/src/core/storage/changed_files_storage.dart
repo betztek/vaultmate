@@ -36,6 +36,10 @@ class ChangedFilesStorage implements TasksFileStorage {
     return changedFiles;
   }
 
+  /// Forgets what was seen, so the next [getAllFiles] returns every file
+  /// (needed when the way files are read changes, e.g. Tasks settings).
+  void reset() => _lastModifiedTimes.clear();
+
   @override
   TasksFile getFile(String path) {
     return wrapped.getFile(path);

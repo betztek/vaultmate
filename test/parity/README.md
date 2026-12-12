@@ -11,6 +11,8 @@ Tasks-parity, regenerate there, and re-sync.
 | `parity_harness_test.dart` | Tests for the harness itself |
 | `port_parity_test.dart` | The Dart port of Tasks (`lib/src/core/tasks/obsidian_tasks/`) against every golden, field by field |
 | `port-divergences.json` | Known divergences of the port (should stay empty) |
+| `vaultmate_parity_test.dart` | VaultMate's own code path (parser, `TaskManager`, saver, checkbox, editor) against every golden, by file content |
+| `expected-divergences.json` | Known divergences of the VaultMate path, each with a reason and an issue or decision |
 
 ## Divergence lists
 
@@ -39,3 +41,5 @@ list names an id that no longer exists. Running it twice with the same ref chang
 
 Then run `flutter test test/parity`, fix or list new divergences, and commit goldens, `SOURCE` and
 divergence-list changes together: `chore: sync parity goldens <ref> (Tasks <version>)`.
+
+Before/after results: `docs/parity/GAP-REPORT.md` (regenerate with `PARITY_REPORT=docs/parity/after.json flutter test test/parity/vaultmate_parity_test.dart`).

@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "edit-add-all-dates",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Plan 🛫 2026-11-15 ⏳ 2026-11-16 📅 2026-11-17\"\n  actual (1):\n    \"- [ ] Plan #task 📅 2026-11-17 🛫 2026-11-15 ⏳ 2026-11-16\"\n"
+  },
+  {
+    "id": "edit-add-recurrence",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Rec 🔁 every 2 weeks on Friday 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Rec #task 📅 2026-11-20 🔁 every 2 weeks on friday\"\n"
+  },
+  {
+    "id": "edit-cancel",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Drop it ❌ 2026-11-14\"\n  actual (1):\n    \"- [-] Drop it #task\"\n"
+  },
+  {
+    "id": "edit-change-description-moves-filter-to-front",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Call alice 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Call alice #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-change-due",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Pay rent 📅 2026-11-25\"\n  actual (1):\n    \"- [ ] Pay rent #task 📅 2026-11-25\"\n"
+  },
+  {
+    "id": "edit-change-priority",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Prio ⏬\"\n  actual (1):\n    \"- [ ] Prio #task ⏬\"\n"
+  },
+  {
+    "id": "edit-clear-due",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Pay rent ⏳ 2026-11-18\"\n  actual (1):\n    \"- [ ] Pay rent #task ⏳ 2026-11-18\"\n"
+  },
+  {
+    "id": "edit-complete",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Finish 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Finish #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-complete-recurring",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rec 🔁 every week 📅 2026-11-21\"\n    \"- [x] #task Rec 🔁 every week 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Rec #task 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "edit-complete-with-custom-done-date",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rec 🔁 every day when done 📅 2026-11-14\"\n    \"- [x] #task Rec 🔁 every day when done 📅 2026-11-10 ✅ 2026-11-13\"\n  actual (1):\n    \"- [x] Rec #task ✅ 2026-11-13 📅 2026-11-10 🔁 every day when done\"\n"
+  },
+  {
+    "id": "edit-create-blank-line",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Buy milk\"\n  actual (1):\n    \"- [ ] Buy milk #task\"\n"
+  },
+  {
+    "id": "edit-create-blank-line-with-due",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Buy milk ⏫ 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Buy milk #task ⏫ 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-create-blank-set-created-date",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task New ➕ 2026-11-14\"\n  actual (1):\n    \"- [ ] New #task\"\n"
+  },
+  {
+    "id": "edit-create-from-checkbox-without-filter",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-checkbox-without-filter-created",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-list-item",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-from-plain-text",
+    "operation": "edit",
+    "diff": "VaultMate shows no task for this line, so it cannot be edited"
+  },
+  {
+    "id": "edit-create-no-global-filter",
+    "operation": "edit",
+    "diff": null
+  },
+  {
+    "id": "edit-dataview-create",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task New  [priority:: medium]  [due:: 2026-11-20]\"\n  actual (1):\n    \"- [ ] New #task [due:: 2026-11-20] [priority:: medium]\"\n"
+  },
+  {
+    "id": "edit-description-typed-with-filter",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task #task Typed filter\"\n  actual (1):\n    \"- [ ] Typed filter #task #task\"\n"
+  },
+  {
+    "id": "edit-description-with-tags",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task New #home text #errand\"\n  actual (1):\n    \"- [ ] New text #task #home #errand\"\n"
+  },
+  {
+    "id": "edit-drops-unresolved-depends-on",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Dep 📅 2026-11-21\"\n  actual (1):\n    \"- [ ] Dep ⛔ zzz #task 📅 2026-11-21\"\n"
+  },
+  {
+    "id": "edit-in-progress-status",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [/] #task WIP\"\n  actual (1):\n    \"- [/] WIP #task\"\n"
+  },
+  {
+    "id": "edit-keeps-id-and-block-link",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Keep 🆔 abc 📅 2026-11-21 ^blk\"\n  actual (1):\n    \"- [ ] Keep 🆔 abc ^blk #task 📅 2026-11-21\"\n"
+  },
+  {
+    "id": "edit-on-completion",
+    "operation": "edit",
+    "diff": "not possible in VaultMate: the VaultMate editor has no on-completion field"
+  },
+  {
+    "id": "edit-preserves-hard-break",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Break 📅 2026-11-21  \"\n  actual (1):\n    \"- [ ] Break #task 📅 2026-11-21\"\n"
+  },
+  {
+    "id": "edit-remove-priority",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Prio 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Prio #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-remove-recurrence",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Rec 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Rec #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-reschedule-today",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Later ⏳ 2026-11-14\"\n  actual (1):\n    \"- [ ] Later #task ⏳ 2026-11-14\"\n"
+  },
+  {
+    "id": "edit-unchanged-filter-middle",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Call bob 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Call bob #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-unchanged-tags-mixed",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Mixed #a #b 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Mixed #task #a #b 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "edit-uncomplete",
+    "operation": "edit",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Undo\"\n  actual (1):\n    \"- [ ] Undo #task ✅ 2026-11-14\"\n"
+  },
+  {
+    "id": "parse-alternate-date-emojis",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Alt due\", actual \"Alt due 📆 2026-11-20\"\n  [0].due: expected \"2026-11-20\", actual \"\"\n  [1].description: expected \"Alt due2\", actual \"Alt due2 🗓 2026-11-21\"\n  [1].due: expected \"2026-11-21\", actual \"\"\n  [2].description: expected \"Alt sched\", actual \"Alt sched ⌛ 2026-11-22\"\n  [2].scheduled: expected \"2026-11-22\", actual \"\""
+  },
+  {
+    "id": "parse-block-link",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"With block\", actual \"With block ^abc-123\""
+  },
+  {
+    "id": "parse-checkbox-multiple-spaces-after-marker",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0]: expected {\"status\":\"todo\",\"description\":\"wide\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null"
+  },
+  {
+    "id": "parse-custom-statuses",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].status: expected \"todo\", actual \"done\"\n  [1].status: expected \"todo\", actual \"done\"\n  [2].status: expected \"todo\", actual \"done\"\n  [3].status: expected \"cancelled\", actual \"done\"\n  [5].status: expected \"todo\", actual \"done\""
+  },
+  {
+    "id": "parse-dataview-all-fields",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"All\", actual \"All [id:: abc] [dependsOn:: def] [onCompletion:: delete]\""
+  },
+  {
+    "id": "parse-dataview-emoji-ignored",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Emoji 📅 2026-11-04 ⏫\", actual \"Emoji\"\n  [0].priority: expected \"normal\", actual \"high\"\n  [0].due: expected \"\", actual \"2026-11-04\""
+  },
+  {
+    "id": "parse-dataview-fields-in-emoji-format",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Dataview style [due:: 2026-11-20]\", actual \"Dataview style\"\n  [0].due: expected \"\", actual \"2026-11-20\""
+  },
+  {
+    "id": "parse-dataview-parentheses",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-duplicate-field-first-wins",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Twice\", actual \"Twice 📅 2026-11-21\""
+  },
+  {
+    "id": "parse-empty-description",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-every-emoji-field",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Everything\", actual \"Everything 🆔 abc123 ⛔ def456 🏁 delete ^blk1\""
+  },
+  {
+    "id": "parse-fields-any-order",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-in-field-area",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-missing",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-non-tag",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-positions",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-global-filter-substring",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"plural\", actual \"s plural\"\n  [0].tags: expected [\"tasks\"], actual []\n  [1].description: expected \"nested\", actual \"/sub nested\"\n  [1].tags: expected [\"task/sub\"], actual []\n  [2].description: expected \"no#task glued\", actual \"no glued\""
+  },
+  {
+    "id": "parse-global-filter-twice",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].tags: expected [], actual [\"task\"]"
+  },
+  {
+    "id": "parse-hard-break-spaces",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-hashtag-rules",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Tags http://x.org/a#frag #end, #a.b\", actual \"Tags http://x.org/a#frag\"\n  [0].tags[5]: expected \"end\", actual \"end,\"\n  [0].tags[6]: expected \"a\", actual \"a.b\""
+  },
+  {
+    "id": "parse-id-and-depends-on",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Has id\", actual \"Has id 🆔 a1b2c3\"\n  [1].description: expected \"Depends\", actual \"Depends ⛔ a1b2c3, d4e5f6,g7\""
+  },
+  {
+    "id": "parse-indentation",
+    "operation": "parse",
+    "diff": "fields differ:\n  [2]: expected {\"status\":\"todo\",\"description\":\"blockquote\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null\n  [3]: expected {\"status\":\"todo\",\"description\":\"nested quote\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null\n  [4]: expected {\"status\":\"todo\",\"description\":\"quote tab\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null"
+  },
+  {
+    "id": "parse-invalid-date",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].due: expected \"Invalid date\", actual \"2026-03-02\""
+  },
+  {
+    "id": "parse-list-markers",
+    "operation": "parse",
+    "diff": "fields differ:\n  [3]: expected {\"status\":\"todo\",\"description\":\"numbered dot\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null\n  [4]: expected {\"status\":\"todo\",\"description\":\"numbered paren\",\"priority\":\"normal\",\"created\":\"\",\"start\":\"\",\"scheduled\":\"\",\"due\":\"\",\"done\":\"\",\"cancelled\":\"\",\"recurrence\":\"\",\"tags\":[]}, actual null"
+  },
+  {
+    "id": "parse-no-global-filter-setting",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-no-space-after-emoji",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-non-task-lines",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-on-completion",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Del\", actual \"Del 🏁 delete\"\n  [1].description: expected \"Keep\", actual \"Keep 🏁 KEEP\"\n  [2].description: expected \"Other\", actual \"Other 🏁 archive\""
+  },
+  {
+    "id": "parse-priority-high",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-highest",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-low",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-lowest",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-medium",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-priority-none",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-recurrence-invalid",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].recurrence: expected \"\", actual \"every two days\"\n  [1].recurrence: expected \"\", actual \"sometimes\""
+  },
+  {
+    "id": "parse-recurrence-text-normalised",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].recurrence: expected \"every day\", actual \"every 1 day\"\n  [1].recurrence: expected \"every week on Monday\", actual \"Every Week On Monday\"\n  [2].recurrence: expected \"every 2 weeks on Monday, Friday\", actual \"every 2 weeks on friday and monday\""
+  },
+  {
+    "id": "parse-recurrence-without-date",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-reminder-time-in-description",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Meeting (@10:30)\", actual \"Meeting\"\n  [1].description: expected \"09:15 Standup\", actual \"Standup\"\n  [2].description: expected \"Time after date ⏳ 2026-11-20 10:00\", actual \"Time after date\"\n  [2].scheduled: expected \"\", actual \"2026-11-20\""
+  },
+  {
+    "id": "parse-statuses-default",
+    "operation": "parse",
+    "diff": "fields differ:\n  [2].status: expected \"inprogress\", actual \"done\"\n  [3].status: expected \"cancelled\", actual \"done\""
+  },
+  {
+    "id": "parse-statuses-unknown",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].status: expected \"todo\", actual \"done\"\n  [1].status: expected \"todo\", actual \"done\"\n  [2].status: expected \"todo\", actual \"done\"\n  [3].status: expected \"todo\", actual \"done\""
+  },
+  {
+    "id": "parse-tags-mixed-with-fields",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-text-after-field-stops-parsing",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"Due then text 📅 2026-11-20 and more words\", actual \"Due then text and more words\"\n  [0].due: expected \"\", actual \"2026-11-20\""
+  },
+  {
+    "id": "parse-unicode-description",
+    "operation": "parse",
+    "diff": null
+  },
+  {
+    "id": "parse-variation-selector",
+    "operation": "parse",
+    "diff": "fields differ:\n  [0].description: expected \"VS16 due\", actual \"VS16 due 📅️ 2026-11-20\"\n  [0].due: expected \"2026-11-20\", actual \"\"\n  [1].description: expected \"VS16 prio\", actual \"VS16 prio ️\""
+  },
+  {
+    "id": "roundtrip-alternate-emojis-canonicalised",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (4):\n    \"- [ ] #task a 📅 2026-11-20\"\n    \"- [ ] #task b 📅 2026-11-20\"\n    \"- [ ] #task c ⏳ 2026-11-20\"\n    \"- [ ] #task d ⏫ 📅 2026-11-20\"\n  actual (4):\n    \"- [ ] a 📆 2026-11-20 #task\"\n    \"- [ ] b 🗓 2026-11-20 #task\"\n    \"- [ ] c ⌛ 2026-11-20 #task\"\n    \"- [ ] d 📅️ 2026-11-20 ️ #task ⏫\"\n"
+  },
+  {
+    "id": "roundtrip-canonical-unchanged",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Canonical #tag 🆔 abc ⛔ def ⏫ 🔁 every week 🏁 delete ➕ 2026-11-01 🛫 2026-11-02 ⏳ 2026-11-03 📅 2026-11-04 ❌ 2026-11-05 ✅ 2026-11-06 ^blk\"\n  actual (1):\n    \"- [ ] Canonical 🆔 abc ⛔ def 🏁 delete ^blk #task #tag ⏫ ➕ 2026-11-01 ✅ 2026-11-06 ❌ 2026-11-05 📅 2026-11-04 🛫 2026-11-02 ⏳ 2026-11-03 🔁 every week\"\n"
+  },
+  {
+    "id": "roundtrip-dataview-order",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Order  [priority:: high]  [start:: 2026-11-02]  [due:: 2026-11-04]\"\n  actual (1):\n    \"- [ ] Order #task ⏫ 📅 2026-11-04 🛫 2026-11-02\"\n"
+  },
+  {
+    "id": "roundtrip-due-scheduled-priority",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Submit expense report ⏫ ⏳ 2026-11-16 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Submit expense report #task ⏫ 📅 2026-11-20 ⏳ 2026-11-16\"\n"
+  },
+  {
+    "id": "roundtrip-duplicate-field",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Twice 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Twice 📅 2026-11-21 #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-every-field-shuffled",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task All 🆔 abc ⛔ def ⏫ 🔁 every day 🏁 keep ➕ 2026-11-01 🛫 2026-11-02 ⏳ 2026-11-03 📅 2026-11-04 ❌ 2026-11-05 ✅ 2026-11-06 ^blk\"\n  actual (1):\n    \"- [ ] All 🆔 abc ⛔ def 🏁 keep ^blk #task ⏫ ➕ 2026-11-01 ✅ 2026-11-06 ❌ 2026-11-05 📅 2026-11-04 🛫 2026-11-02 ⏳ 2026-11-03 🔁 every day\"\n"
+  },
+  {
+    "id": "roundtrip-extra-spaces",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task  double  spaced ⏫ 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] double spaced #task ⏫ 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-global-filter-position-kept",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (3):\n    \"- [ ] #task At start\"\n    \"- [ ] In #task middle\"\n    \"- [ ] At end #task\"\n  actual (3):\n    \"- [ ] At start #task\"\n    \"- [ ] In middle #task\"\n    \"- [ ] At end #task\"\n"
+  },
+  {
+    "id": "roundtrip-hard-break-spaces",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (4):\n    \"- [ ] #task two  \"\n    \"- [ ] #task three   \"\n    \"- [ ] #task one\"\n    \"- [ ] #task due 📅 2026-11-20  \"\n  actual (4):\n    \"- [ ] two #task\"\n    \"- [ ] three #task\"\n    \"- [ ] one #task\"\n    \"- [ ] due #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-id-depends-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Deps ⛔ a1,b2,c3\"\n  actual (1):\n    \"- [ ] Deps ⛔ a1, b2 ,c3 #task\"\n"
+  },
+  {
+    "id": "roundtrip-invalid-date",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Bad date 📅 Invalid date\"\n  actual (1):\n    \"- [ ] Bad date #task 📅 2026-03-02\"\n"
+  },
+  {
+    "id": "roundtrip-invalid-recurrence-dropped",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task bad rule 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] bad rule #task 📅 2026-11-20 🔁 every two days\"\n"
+  },
+  {
+    "id": "roundtrip-list-markers-and-indentation",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (4):\n    \"  * [ ] #task star 📅 2026-11-20\"\n    \"\\t+ [x] #task plus ✅ 2026-11-14\"\n    \"> 3. [ ] #task numbered in quote\"\n    \">> 4) [/] #task numbered paren\"\n  actual (4):\n    \"  - [ ] star #task 📅 2026-11-20\"\n    \"\\t- [x] plus #task ✅ 2026-11-14\"\n    \"> 3. [ ] #task numbered in quote\"\n    \">> 4) [/] #task numbered paren\"\n"
+  },
+  {
+    "id": "roundtrip-no-global-filter",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-non-tasks-unchanged",
+    "operation": "serialize-roundtrip",
+    "diff": null
+  },
+  {
+    "id": "roundtrip-on-completion-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Keep 🏁 keep\"\n    \"- [ ] #task Other 📅 2026-11-20\"\n  actual (2):\n    \"- [ ] Keep 🏁 KEEP #task\"\n    \"- [ ] Other 🏁 archive #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-recurrence-normalised",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (10):\n    \"- [ ] #task r1 🔁 every day 📅 2026-11-20\"\n    \"- [ ] #task r2 🔁 every week on Monday 📅 2026-11-20\"\n    \"- [ ] #task r3 🔁 every 2 weeks on Monday, Friday 📅 2026-11-20\"\n    \"- [ ] #task r4 🔁 every month on the 1st and 15th 📅 2026-11-20\"\n    \"- [ ] #task r5 🔁 every weekday 📅 2026-11-20\"\n    \"- [ ] #task r6 🔁 every week when done 📅 2026-11-20\"\n    \"- [ ] #task r7 🔁 every 3 months on the last 📅 2026-11-20\"\n    \"- [ ] #task r8 🔁 every March 📅 2026-11-20\"\n    \"- [ ] #task r9 🔁 every month on the last Friday 📅 2026-11-20\"\n    \"- [ ] #task r10 🔁 every month on the 2nd Tuesday 📅 2026-11-20\"\n  actual (10):\n    \"- [ ] r1 #task 📅 2026-11-20 🔁 every 1 day\"\n    \"- [ ] r2 #task 📅 2026-11-20 🔁 Every Week On Monday\"\n    \"- [ ] r3 #task 📅 2026-11-20 🔁 every 2 weeks on friday and monday\"\n    \"- [ ] r4 #task 📅 2026-11-20 🔁 every month on the 15th and 1st\"\n    \"- [ ] r5 #task 📅 2026-11-20 🔁 every weekdays\"\n    \"- [ ] r6 #task 📅 2026-11-20 🔁 every week when done\"\n    \"- [ ] r7 #task 📅 2026-11-20 🔁 every 3 months on the last day\"\n    \"- [ ] r8 #task 📅 2026-11-20 🔁 every year in March on the 2nd\"\n    \"- [ ] r9 #task 📅 2026-11-20 🔁 every month on the last Friday\"\n    \"- [ ] r10 #task 📅 2026-11-20 🔁 every month on the 2nd Tuesday\"\n"
+  },
+  {
+    "id": "roundtrip-reminder-time-kept",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (3):\n    \"- [ ] #task Meeting (@10:30) ⏳ 2026-11-20\"\n    \"- [ ] #task 09:15 Standup ⏫ ⏳ 2026-11-20\"\n    \"- [ ] #task Time after date ⏳ 2026-11-20 10:00\"\n  actual (3):\n    \"- [ ] Meeting #task (@10:30) ⏳ 2026-11-20\"\n    \"- [ ] Standup #task (@09:15) ⏫ ⏳ 2026-11-20\"\n    \"- [ ] Time after date #task (@10:00) ⏳ 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-remove-global-filter-setting",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Hidden filter 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Hidden filter #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-tags-mixed-with-fields",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Mixed #one #two #three ⏳ 2026-11-18 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Mixed #task #one #two #three 📅 2026-11-20 ⏳ 2026-11-18\"\n"
+  },
+  {
+    "id": "roundtrip-text-after-field",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Due then text 📅 2026-11-20 and more ⏫\"\n  actual (1):\n    \"- [ ] Due then text and more #task ⏫ 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-tight-date-gets-space",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Tight 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Tight #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "roundtrip-unknown-status-kept",
+    "operation": "serialize-roundtrip",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [X] #task capital\"\n    \"- [>] #task forwarded 📅 2026-11-20\"\n  actual (2):\n    \"- [x] capital #task\"\n    \"- [x] forwarded #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-cancel-no-cancelled-date-setting",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task No date\"\n  actual (1):\n    \"- [-] No date #task\"\n"
+  },
+  {
+    "id": "set-status-cancel-recurring",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Rec 🔁 every day 📅 2026-11-14 ❌ 2026-11-14\"\n  actual (1):\n    \"- [-] Rec #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "set-status-cancelled-to-done",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Status change #task ❌ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-cancelled-to-in-progress",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [/] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [/] Status change #task ❌ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-cancelled-to-todo",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Status change #task ❌ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-dataview-cancel",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Cancel  [due:: 2026-11-14]  [cancelled:: 2026-11-14]\"\n  actual (1):\n    \"- [-] Cancel #task 📅 2026-11-14\"\n"
+  },
+  {
+    "id": "set-status-done-keeps-existing-done-date",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [d] #task Done ✅ 2026-11-01\"\n  actual (1):\n    \"- [x] Done #task ✅ 2026-11-01\"\n"
+  },
+  {
+    "id": "set-status-done-no-done-date-setting",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task No date\"\n  actual (1):\n    \"- [x] No date #task\"\n"
+  },
+  {
+    "id": "set-status-done-on-completion-delete",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (0):\n  actual (1):\n    \"- [x] Gone 🏁 delete #task 📅 2026-11-14\"\n"
+  },
+  {
+    "id": "set-status-done-recurring",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rec 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Rec 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Rec #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "set-status-done-recurring-on-completion-delete",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Gone 🔁 every day 🏁 delete 📅 2026-11-15\"\n  actual (1):\n    \"- [x] Gone 🏁 delete #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "set-status-done-to-cancelled",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-14\"\n  actual (1):\n    \"- [-] Status change #task ✅ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-done-to-in-progress",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [/] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [/] Status change #task ✅ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-done-to-todo",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Status change #task ✅ 2026-11-01 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-in-progress-recurring",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rec 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Rec 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Rec #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "set-status-in-progress-to-cancelled",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-14\"\n  actual (1):\n    \"- [-] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-in-progress-to-done",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-in-progress-to-todo",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-not-a-task",
+    "operation": "set-status",
+    "diff": null
+  },
+  {
+    "id": "set-status-same-status",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Already done ✅ 2026-11-01\"\n  actual (1):\n    \"- [x] Already done #task ✅ 2026-11-01\"\n"
+  },
+  {
+    "id": "set-status-todo-to-cancelled",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-14\"\n  actual (1):\n    \"- [-] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-todo-to-done",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-todo-to-in-progress",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [/] #task Status change 📅 2026-11-20\"\n  actual (1):\n    \"- [/] Status change #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "set-status-unknown-symbol",
+    "operation": "set-status",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [?] #task Was done\"\n  actual (1):\n    \"- [ ] Was done #task ✅ 2026-11-01\"\n"
+  },
+  {
+    "id": "toggle-cancelled-to-todo",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Cancelled\"\n  actual (1):\n    \"- [ ] Cancelled #task ❌ 2026-11-01\"\n"
+  },
+  {
+    "id": "toggle-custom-done-cycle-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [T] #task alt cycle 🔁 every day 📅 2026-11-15\"\n    \"- [D] #task alt cycle 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] alt cycle #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-custom-done-to-custom-todo",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [T] #task alt done\"\n  actual (1):\n    \"- [ ] alt done #task\"\n"
+  },
+  {
+    "id": "toggle-custom-status-non-task",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task non task\"\n  actual (1):\n    \"- [ ] non task #task\"\n"
+  },
+  {
+    "id": "toggle-custom-status-on-hold",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task forwarded ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] forwarded #task\"\n"
+  },
+  {
+    "id": "toggle-custom-status-question",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task question ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] question #task\"\n"
+  },
+  {
+    "id": "toggle-dataview-done",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Done  [due:: 2026-11-14]  [completion:: 2026-11-14]\"\n  actual (1):\n    \"- [x] Done #task ✅ 2026-11-14 📅 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-dataview-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rec  [repeat:: every week]  [due:: 2026-11-21]\"\n    \"- [x] #task Rec  [repeat:: every week]  [due:: 2026-11-14]  [completion:: 2026-11-14]\"\n  actual (1):\n    \"- [x] Rec #task ✅ 2026-11-14 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-done-date-replaces-nothing-when-setting-off",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task no date\"\n  actual (1):\n    \"- [x] no date #task ✅ 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-done-non-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Call the dentist 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Call the dentist #task ✅ 2026-11-14 📅 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-done-recurring-weekly-global-filter",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Water the plants 🔁 every week 📅 2026-11-21\"\n    \"- [x] #task Water the plants 🔁 every week 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Water the plants #task ✅ 2026-11-14 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-done-undone",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Done thing 📅 2026-11-20\"\n  actual (1):\n    \"- [ ] Done thing #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "toggle-existing-done-date-on-todo",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task odd ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] odd #task ✅ 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-global-filter-middle-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] Water #task the plants 🔁 every week 📅 2026-11-21\"\n    \"- [x] Water #task the plants 🔁 every week 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Water the plants #task ✅ 2026-11-14 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-global-filter-missing",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-global-filter-missing-undone",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-global-filter-missing-unknown-status",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-hard-break-kept",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task with break ✅ 2026-11-14  \"\n  actual (1):\n    \"- [x] with break #task ✅ 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-in-progress-to-done",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Working 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] Working #task 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "toggle-list-item-becomes-checkbox",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-no-global-filter",
+    "operation": "toggle",
+    "diff": null
+  },
+  {
+    "id": "toggle-numbered-blockquote",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-on-completion-delete-non-recurring",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"\"\n  actual (1):\n    \"- [x] Gone 🏁 delete #task ✅ 2026-11-14 📅 2026-11-14\"\n"
+  },
+  {
+    "id": "toggle-plain-line-becomes-checkbox",
+    "operation": "toggle",
+    "diff": "VaultMate shows no task for this line, so it cannot be toggled"
+  },
+  {
+    "id": "toggle-preserves-markers-indent-blocklink",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"  * [x] #task keep me 📅 2026-11-20 ✅ 2026-11-14 ^blk-1\"\n  actual (1):\n    \"  - [x] keep me ^blk-1 #task ✅ 2026-11-14 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "toggle-recurring-all-dates-shift",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task All 🔁 every week 🛫 2026-11-17 ⏳ 2026-11-19 📅 2026-11-21\"\n    \"- [x] #task All 🔁 every week 🛫 2026-11-10 ⏳ 2026-11-12 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (3):\n    \"- [ ] All #task ➕ 2026-12-12 ⏳ 2026-11-19 🔁 every week\"\n    \"- [x] All #task ✅ 2026-11-14 📅 2026-11-14 🛫 2026-11-10 ⏳ 2026-11-12 🔁 every week\"\n    \"\"\n"
+  },
+  {
+    "id": "toggle-recurring-cancelled-to-todo",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Rec 🔁 every day 📅 2026-11-14\"\n  actual (1):\n    \"- [ ] Rec #task ❌ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-daily",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Daily 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Daily 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Daily #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-daily-overdue",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Daily late 🔁 every day 📅 2026-11-02\"\n    \"- [x] #task Daily late 🔁 every day 📅 2026-11-01 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Daily late #task ✅ 2026-11-14 📅 2026-11-01 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-drops-id-depends-blocklink",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Deps 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Deps 🆔 abc ⛔ def 🔁 every day 📅 2026-11-14 ✅ 2026-11-14 ^blk\"\n  actual (1):\n    \"- [x] Deps 🆔 abc ⛔ def ^blk #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-dst-boundary",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task DST 🔁 every week 📅 2026-03-14\"\n    \"- [x] #task DST 🔁 every week 📅 2026-03-07 ✅ 2026-03-07\"\n  actual (1):\n    \"- [x] DST #task ✅ 2026-03-07 📅 2026-03-07 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-2-months-dec-31",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Two months 🔁 every 2 months 📅 2026-02-28\"\n    \"- [x] #task Two months 🔁 every 2 months 📅 2025-12-31 ✅ 2025-12-31\"\n  actual (1):\n    \"- [x] Two months #task ✅ 2025-12-31 📅 2025-12-31 🔁 every 2 months\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-2-weekdays",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Two weekdays 🔁 every 2 weeks on weekdays 📅 2026-11-23\"\n    \"- [x] #task Two weekdays 🔁 every 2 weeks on weekdays 📅 2026-11-13 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Two weekdays #task ✅ 2026-11-14 📅 2026-11-13 🔁 every 2 weekdays\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-2-weeks",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Biweekly 🔁 every 2 weeks 📅 2026-11-28\"\n    \"- [x] #task Biweekly 🔁 every 2 weeks 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Biweekly #task ✅ 2026-11-14 📅 2026-11-14 🔁 every 2 weeks\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-2-weeks-on-tuesday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Alt Tue 🔁 every 2 weeks on Tuesday 📅 2026-12-01\"\n    \"- [x] #task Alt Tue 🔁 every 2 weeks on Tuesday 📅 2026-11-17 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Alt Tue #task ✅ 2026-11-14 📅 2026-11-17 🔁 every 2 weeks on Tuesday\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-3-days",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Three 🔁 every 3 days 📅 2026-11-17\"\n    \"- [x] #task Three 🔁 every 3 days 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Three #task ✅ 2026-11-14 📅 2026-11-14 🔁 every 3 days\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-hour",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Hourly 🔁 every hour 📅 2026-11-15\"\n    \"- [x] #task Hourly 🔁 every hour 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Hourly #task ✅ 2026-11-14 📅 2026-11-14 🔁 every hour\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-january",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Jan 🔁 every January 📅 2027-01-15\"\n    \"- [x] #task Jan 🔁 every January 📅 2026-01-15 ✅ 2026-01-15\"\n  actual (1):\n    \"- [x] Jan #task ✅ 2026-01-15 📅 2026-01-15 🔁 every January\"\n"
+  },
+  {
+    "id": "toggle-recurring-every-monday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Mondays short 🔁 every week on Monday 📅 2026-11-23\"\n    \"- [x] #task Mondays short 🔁 every week on Monday 📅 2026-11-16 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Mondays short #task ✅ 2026-11-14 📅 2026-11-16 🔁 every Monday\"\n"
+  },
+  {
+    "id": "toggle-recurring-first-monday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task First Mon 🔁 every month on the 1st Monday 📅 2026-12-07\"\n    \"- [x] #task First Mon 🔁 every month on the 1st Monday 📅 2026-11-02 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] First Mon #task ✅ 2026-11-14 📅 2026-11-02 🔁 every month on the first Monday\"\n"
+  },
+  {
+    "id": "toggle-recurring-for-count",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Count 🔁 every day for 3 times 📅 2026-11-15\"\n    \"- [x] #task Count 🔁 every day for 3 times 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Count #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day for 3 times\"\n"
+  },
+  {
+    "id": "toggle-recurring-in-progress",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task WIP 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task WIP 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] WIP #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-invalid-rule",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Bad 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Bad #task ✅ 2026-11-14 📅 2026-11-14 🔁 every two days\"\n"
+  },
+  {
+    "id": "toggle-recurring-keeps-created-date-off",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Created 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Created 🔁 every day ➕ 2026-11-01 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Created #task ➕ 2026-11-01 ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-keeps-priority-tags",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Prio #home ⏫ 🔁 every day 📅 2026-11-15\"\n    \"- [x] #task Prio #home ⏫ 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Prio #task #home ⏫ ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-mon-wed-fri",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task MWF 🔁 every week on Monday, Wednesday, Friday 📅 2026-11-20\"\n    \"- [x] #task MWF 🔁 every week on Monday, Wednesday, Friday 📅 2026-11-18 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] MWF , Wednesday, Friday #task ✅ 2026-11-14 📅 2026-11-18 🔁 every week on Monday\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-1st-and-15th",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Twice monthly 🔁 every month on the 1st and 15th 📅 2026-12-01\"\n    \"- [x] #task Twice monthly 🔁 every month on the 1st and 15th 📅 2026-11-15 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Twice monthly #task ✅ 2026-11-14 📅 2026-11-15 🔁 every month on the 1st and 15th\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-2nd-tuesday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task 2nd Tue 🔁 every month on the 2nd Tuesday 📅 2026-12-08\"\n    \"- [x] #task 2nd Tue 🔁 every month on the 2nd Tuesday 📅 2026-11-10 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] 2nd Tue #task ✅ 2026-11-14 📅 2026-11-10 🔁 every month on the 2nd Tuesday\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-last-day",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Last day 🔁 every month on the last 📅 2026-02-28\"\n    \"- [x] #task Last day 🔁 every month on the last 📅 2026-01-31 ✅ 2026-01-31\"\n  actual (1):\n    \"- [x] Last day #task ✅ 2026-01-31 📅 2026-01-31 🔁 every month on the last day\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-last-friday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Last Fri 🔁 every month on the last Friday 📅 2026-12-25\"\n    \"- [x] #task Last Fri 🔁 every month on the last Friday 📅 2026-11-27 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Last Fri #task ✅ 2026-11-14 📅 2026-11-27 🔁 every month on the last Friday\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-on-30th-feb",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task 30th 🔁 every month on the 30th 📅 2026-03-30\"\n    \"- [x] #task 30th 🔁 every month on the 30th 📅 2026-01-30 ✅ 2026-01-30\"\n  actual (1):\n    \"- [x] 30th #task ✅ 2026-01-30 📅 2026-01-30 🔁 every month on the 30th\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-on-31st",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task 31st 🔁 every month on the 31st 📅 2026-03-31\"\n    \"- [x] #task 31st 🔁 every month on the 31st 📅 2026-01-31 ✅ 2026-01-31\"\n  actual (1):\n    \"- [x] 31st #task ✅ 2026-01-31 📅 2026-01-31 🔁 every month on the 31st\"\n"
+  },
+  {
+    "id": "toggle-recurring-month-on-the-last-weekday-text",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Last Sun 🔁 every month on the last Sunday 📅 2026-12-27\"\n    \"- [x] #task Last Sun 🔁 every month on the last Sunday 📅 2026-11-29 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Last Sun #task ✅ 2026-11-14 📅 2026-11-29 🔁 every month on the last Sunday\"\n"
+  },
+  {
+    "id": "toggle-recurring-monthly",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Monthly 🔁 every month 📅 2026-12-14\"\n    \"- [x] #task Monthly 🔁 every month 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Monthly #task ✅ 2026-11-14 📅 2026-11-14 🔁 every month\"\n"
+  },
+  {
+    "id": "toggle-recurring-monthly-feb-29-leap",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Leap month 🔁 every month 📅 2024-02-29\"\n    \"- [x] #task Leap month 🔁 every month 📅 2024-01-31 ✅ 2024-01-31\"\n  actual (1):\n    \"- [x] Leap month #task ✅ 2024-01-31 📅 2024-01-31 🔁 every month\"\n"
+  },
+  {
+    "id": "toggle-recurring-monthly-jan-31",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Month end 🔁 every month 📅 2026-02-28\"\n    \"- [x] #task Month end 🔁 every month 📅 2026-01-31 ✅ 2026-01-31\"\n  actual (1):\n    \"- [x] Month end #task ✅ 2026-01-31 📅 2026-01-31 🔁 every month\"\n"
+  },
+  {
+    "id": "toggle-recurring-monthly-mar-31",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Month end 2 🔁 every month 📅 2026-04-30\"\n    \"- [x] #task Month end 2 🔁 every month 📅 2026-03-31 ✅ 2026-03-31\"\n  actual (1):\n    \"- [x] Month end 2 #task ✅ 2026-03-31 📅 2026-03-31 🔁 every month\"\n"
+  },
+  {
+    "id": "toggle-recurring-next-line",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [x] #task Below 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n    \"- [ ] #task Below 🔁 every day 📅 2026-11-15\"\n  actual (1):\n    \"- [x] Below #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-no-dates",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task No dates 🔁 every week\"\n    \"- [x] #task No dates 🔁 every week ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] No dates #task ✅ 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-recurring-on-completion-delete",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Delete me 🔁 every day 🏁 delete 📅 2026-11-15\"\n  actual (1):\n    \"- [x] Delete me 🏁 delete #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-on-completion-keep",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Keep me 🔁 every day 🏁 keep 📅 2026-11-15\"\n    \"- [x] #task Keep me 🔁 every day 🏁 keep 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Keep me 🏁 keep #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task No sched 🔁 every week 📅 2026-11-21\"\n    \"- [x] #task No sched 🔁 every week ⏳ 2026-11-12 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (3):\n    \"- [ ] No sched #task ➕ 2026-12-12 ⏳ 2026-11-19 🔁 every week\"\n    \"- [x] No sched #task ✅ 2026-11-14 📅 2026-11-14 ⏳ 2026-11-12 🔁 every week\"\n    \"\"\n"
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled-only-scheduled",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Only sched 🔁 every week ⏳ 2026-11-19\"\n    \"- [x] #task Only sched 🔁 every week ⏳ 2026-11-12 ✅ 2026-11-14\"\n  actual (3):\n    \"- [ ] Only sched #task ➕ 2026-12-12 ⏳ 2026-11-19 🔁 every week\"\n    \"- [x] Only sched #task ✅ 2026-11-14 ⏳ 2026-11-12 🔁 every week\"\n    \"\"\n"
+  },
+  {
+    "id": "toggle-recurring-remove-scheduled-start-reference",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Start sched 🔁 every week 🛫 2026-11-17\"\n    \"- [x] #task Start sched 🔁 every week 🛫 2026-11-10 ⏳ 2026-11-12 ✅ 2026-11-14\"\n  actual (3):\n    \"- [ ] Start sched #task ➕ 2026-12-12 ⏳ 2026-11-19 🔁 every week\"\n    \"- [x] Start sched #task ✅ 2026-11-14 🛫 2026-11-10 ⏳ 2026-11-12 🔁 every week\"\n    \"\"\n"
+  },
+  {
+    "id": "toggle-recurring-scheduled-only",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Sched 🔁 every week ⏳ 2026-11-21\"\n    \"- [x] #task Sched 🔁 every week ⏳ 2026-11-14 ✅ 2026-11-14\"\n  actual (3):\n    \"- [ ] Sched #task ➕ 2026-12-12 ⏳ 2026-11-21 🔁 every week\"\n    \"- [x] Sched #task ✅ 2026-11-14 ⏳ 2026-11-14 🔁 every week\"\n    \"\"\n"
+  },
+  {
+    "id": "toggle-recurring-set-created-date",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Created 🔁 every day ➕ 2026-11-14 📅 2026-11-15\"\n    \"- [x] #task Created 🔁 every day 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Created #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-start-only",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Start 🔁 every week 🛫 2026-11-21\"\n    \"- [x] #task Start 🔁 every week 🛫 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Start #task ✅ 2026-11-14 🛫 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-recurring-undo",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [ ] #task Rec 🔁 every day 📅 2026-11-14\"\n  actual (1):\n    \"- [ ] Rec #task 📅 2026-11-14 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-until",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Until 🔁 every day until January 5, 2027 📅 2026-11-15\"\n    \"- [x] #task Until 🔁 every day until January 5, 2027 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Until , 2027 #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day until January 5\"\n"
+  },
+  {
+    "id": "toggle-recurring-until-passed",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Until past 🔁 every day until November 1, 2026 📅 Invalid date\"\n    \"- [x] #task Until past 🔁 every day until November 1, 2026 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Until past , 2026 #task ✅ 2026-11-14 📅 2026-11-14 🔁 every day until November 1\"\n"
+  },
+  {
+    "id": "toggle-recurring-week-on-monday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Mondays 🔁 every week on Monday 📅 2026-11-16\"\n    \"- [x] #task Mondays 🔁 every week on Monday 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Mondays #task ✅ 2026-11-14 📅 2026-11-14 🔁 every week on Monday\"\n"
+  },
+  {
+    "id": "toggle-recurring-week-on-sunday-monday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task SunMon 🔁 every week on Monday, Sunday 📅 2026-11-16\"\n    \"- [x] #task SunMon 🔁 every week on Monday, Sunday 📅 2026-11-15 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] SunMon #task ✅ 2026-11-14 📅 2026-11-15 🔁 every week on Sunday and Monday\"\n"
+  },
+  {
+    "id": "toggle-recurring-weekday-from-friday",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Weekday 🔁 every weekday 📅 2026-11-16\"\n    \"- [x] #task Weekday 🔁 every weekday 📅 2026-11-13 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Weekday #task ✅ 2026-11-14 📅 2026-11-13 🔁 every weekday\"\n"
+  },
+  {
+    "id": "toggle-recurring-weekly",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Weekly 🔁 every week 📅 2026-11-21\"\n    \"- [x] #task Weekly 🔁 every week 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Weekly #task ✅ 2026-11-14 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-recurring-weekly-no-global-filter",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] Water the plants 🔁 every week 📅 2026-11-21\"\n    \"- [x] Water the plants 🔁 every week 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Water the plants ✅ 2026-11-14 📅 2026-11-14 🔁 every week\"\n"
+  },
+  {
+    "id": "toggle-recurring-when-done-daily",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task When done 🔁 every day when done 📅 2026-11-15\"\n    \"- [x] #task When done 🔁 every day when done 📅 2026-11-01 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] When done #task ✅ 2026-11-14 📅 2026-11-01 🔁 every day when done\"\n"
+  },
+  {
+    "id": "toggle-recurring-when-done-month-on-1st",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Rent 🔁 every month on the 1st when done 📅 2026-12-01\"\n    \"- [x] #task Rent 🔁 every month on the 1st when done 📅 2026-11-01 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Rent #task ✅ 2026-11-14 📅 2026-11-01 🔁 every month on the 1st when done\"\n"
+  },
+  {
+    "id": "toggle-recurring-when-done-week",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Weekly when done 🔁 every week when done 📅 2026-11-21\"\n    \"- [x] #task Weekly when done 🔁 every week when done 📅 2026-11-01 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Weekly when done #task ✅ 2026-11-14 📅 2026-11-01 🔁 every week when done\"\n"
+  },
+  {
+    "id": "toggle-recurring-year-end",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task NYE 🔁 every day 📅 2027-01-01\"\n    \"- [x] #task NYE 🔁 every day 📅 2026-12-31 ✅ 2026-12-31\"\n  actual (1):\n    \"- [x] NYE #task ✅ 2026-12-31 📅 2026-12-31 🔁 every day\"\n"
+  },
+  {
+    "id": "toggle-recurring-year-in-march",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task March 🔁 every March 📅 2027-03-02\"\n    \"- [x] #task March 🔁 every March 📅 2026-03-02 ✅ 2026-03-02\"\n  actual (1):\n    \"- [x] March #task ✅ 2026-03-02 📅 2026-03-02 🔁 every year in March on the 2nd\"\n"
+  },
+  {
+    "id": "toggle-recurring-yearly",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Yearly 🔁 every year 📅 2027-11-14\"\n    \"- [x] #task Yearly 🔁 every year 📅 2026-11-14 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Yearly #task ✅ 2026-11-14 📅 2026-11-14 🔁 every year\"\n"
+  },
+  {
+    "id": "toggle-recurring-yearly-feb-29",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (2):\n    \"- [ ] #task Leap 🔁 every year 📅 2025-02-28\"\n    \"- [x] #task Leap 🔁 every year 📅 2024-02-29 ✅ 2024-02-29\"\n  actual (1):\n    \"- [x] Leap #task ✅ 2024-02-29 📅 2024-02-29 🔁 every year\"\n"
+  },
+  {
+    "id": "toggle-tags-mixed-with-fields",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task Mixed #a #b ⏫ 📅 2026-11-20 ✅ 2026-11-14\"\n  actual (1):\n    \"- [x] Mixed #task #a #b ⏫ ✅ 2026-11-14 📅 2026-11-20\"\n"
+  },
+  {
+    "id": "toggle-unknown-status",
+    "operation": "toggle",
+    "diff": "file lines differ:\n  expected (1):\n    \"- [x] #task capital ✅ 2026-11-14\"\n  actual (1):\n    \"- [ ] capital #task\"\n"
+  }
+]

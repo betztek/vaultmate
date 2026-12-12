@@ -19,7 +19,8 @@ class TaskSaver {
       String dateTemplate = "yyyy-MM-dd",
       String taskFilter = "",
       bool dataViewDefaultMarkdownFormat = false,
-      String? saveMarker}) async {
+      String? saveMarker,
+      List<String>? lines}) async {
     if (tasks[0].taskSource == null && filePath == null) {
       return null;
     }
@@ -54,7 +55,8 @@ class TaskSaver {
       }
 
       savedContent = _createNewContent(tasks, content, filePath, dateTemplate,
-          taskFilter, dataViewDefaultMarkdownFormat);
+          taskFilter, dataViewDefaultMarkdownFormat,
+          lines: lines);
     }
     Logger().i("Content saved: $savedContent");
     await file.writeAsString(savedContent);
@@ -85,7 +87,8 @@ class TaskSaver {
       String? filePath,
       String dateTemplate,
       String taskFilter,
-      bool dataViewDefaultMarkdownFormat) {
+      bool dataViewDefaultMarkdownFormat,
+      {List<String>? lines}) {
     int taskOffset = tasks[0].taskSource == null
         ? content.length
         : tasks[0].taskSource!.offset;
@@ -98,6 +101,13 @@ class TaskSaver {
 
     // If this is a new task then add it on a new line
     String serializedTask = filePath != null ? "\n" : "";
+    if (lines != null) {
+      // Lines already written the way Obsidian Tasks writes them.
+      return beginningOfFileContent +
+          serializedTask +
+          lines.join('\n') +
+          endOfFileContent;
+    }
     for (var task in tasks) {
       serializedTask += TaskParser().toTaskString(task,
           dateTemplate: dateTemplate,

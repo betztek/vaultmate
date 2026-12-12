@@ -2,13 +2,18 @@ import 'dart:io';
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logger/logger.dart';
+import 'package:obsi/src/core/storage/changed_files_storage.dart';
 import 'package:obsi/src/core/storage/storage_interfaces.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/obsidian_tasks.dart';
 import 'package:obsi/src/core/tasks/parsers/parser.dart';
 import 'package:obsi/src/core/tasks/reccurent_task.dart';
 import 'package:obsi/src/core/tasks/task.dart';
 import 'package:obsi/src/core/tasks/task_source.dart';
+import 'package:obsi/src/core/tasks/tasks_bridge.dart';
+import 'package:obsi/src/core/tasks/tasks_settings_reader.dart';
 import 'package:obsi/src/core/tasks/savers/task_saver.dart';
 import 'package:obsi/src/core/tasks/task_worker.dart';
 import 'package:tuple/tuple.dart';
@@ -60,6 +65,29 @@ class TaskManager with ChangeNotifier {
   String _vaultName = "";
   bool includeDueTasksInToday = true;
 
+  /// Obsidian Tasks settings used to read and write Markdown task lines. Its
+  /// global filter is ignored: the filter passed to [loadTasks] wins.
+  TasksSettings tasksSettings = TasksSettings();
+
+  /// Whether [loadTasks] reads [tasksSettings] from the vault's Tasks plugin
+  /// settings (`.obsidian/plugins/<id>/data.json`). If none can be read,
+  /// [tasksSettings] is kept.
+  bool readTasksSettingsFromVault = true;
+
+  /// Read each line in the other task format (emoji or Dataview) when it has
+  /// no fields in the configured one. On until Tasks settings are found in
+  /// the vault: then lines are read exactly as Tasks reads them.
+  bool autoDetectTaskFormat = true;
+
+  /// The settings to write [task] with: in the format it was read in.
+  TasksSettings _settingsFor(Task task) => task.tasksFormat == null
+      ? effectiveTasksSettings
+      : effectiveTasksSettings.copyWith(taskFormat: task.tasksFormat);
+
+  /// [tasksSettings] with the current global filter.
+  TasksSettings get effectiveTasksSettings =>
+      tasksSettings.copyWith(globalFilter: _taskFilter);
+
   // String get vaultName {
   //   if (_vaultName.isEmpty) {
   //     _vaultName = _getVaultName();
@@ -101,17 +129,16 @@ class TaskManager with ChangeNotifier {
 
   static TaskScheduleState getTaskScheduleState(Task task) {
     TaskScheduleState state = TaskScheduleState.none;
-    if (task.due != null && TaskManager.sameDate(task.due, DateTime.now())) {
+    if (task.due != null && TaskManager.sameDate(task.due, clock.now())) {
       state = TaskScheduleState.dueToday;
     } else {
-      if (task.due != null &&
-          TaskManager.isPastDate(task.due, DateTime.now())) {
+      if (task.due != null && TaskManager.isPastDate(task.due, clock.now())) {
         state = TaskScheduleState.overdue;
       }
     }
 
     if (task.scheduled != null &&
-        TaskManager.isPastDate(task.scheduled, DateTime.now())) {
+        TaskManager.isPastDate(task.scheduled, clock.now())) {
       state = TaskScheduleState.overdue;
     }
 
@@ -122,7 +149,7 @@ class TaskManager with ChangeNotifier {
       {String taskFilter = "", String taskNotePath = ""}) async {
     status = TaskManagerStatus.loading;
     Logger().i("loadTasks started");
-    final startTime = DateTime.now();
+    final startTime = DateTime.now(); // wall-clock timing, not "today"
     try {
       lastError = null;
       var removeCache = false;
@@ -135,6 +162,19 @@ class TaskManager with ChangeNotifier {
       }
 
       _path = path;
+
+      if (readTasksSettingsFromVault) {
+        final fromVault = await readTasksSettings(storage, path);
+        if (fromVault != null) {
+          if (!_sameTasksSettings(fromVault, tasksSettings)) {
+            removeCache = true;
+            final st = storage;
+            if (st is ChangedFilesStorage) st.reset();
+          }
+          tasksSettings = fromVault;
+          autoDetectTaskFormat = false;
+        }
+      }
 
       List<TasksFile> onlyFiles = await storage.getAllFiles(path);
 
@@ -181,12 +221,27 @@ class TaskManager with ChangeNotifier {
     } finally {
       Logger().i("loadTasks finished");
       status = TaskManagerStatus.loaded;
-      final endTime = DateTime.now();
+      final endTime = DateTime.now(); // wall-clock timing, not "today"
       final duration = endTime.difference(startTime);
       Logger().i("loadTasks took ${duration.inMilliseconds} ms");
       notifyListeners();
     }
   }
+
+  static bool _sameTasksSettings(TasksSettings a, TasksSettings b) =>
+      a.taskFormat == b.taskFormat &&
+      a.removeGlobalFilter == b.removeGlobalFilter &&
+      a.recurrenceOnNextLine == b.recurrenceOnNextLine &&
+      a.removeScheduledDateOnRecurrence == b.removeScheduledDateOnRecurrence &&
+      a.setCreatedDate == b.setCreatedDate &&
+      a.setDoneDate == b.setDoneDate &&
+      a.setCancelledDate == b.setCancelledDate &&
+      a.statusRegistry.registeredStatuses
+              .map((s) => '${s.symbol}${s.nextStatusSymbol}${s.type.name}')
+              .join('|') ==
+          b.statusRegistry.registeredStatuses
+              .map((s) => '${s.symbol}${s.nextStatusSymbol}${s.type.name}')
+              .join('|');
 
   Future<TaskProcessingResult> _processTasksInIsolate(
     List<TasksFile> files,
@@ -200,7 +255,8 @@ class TaskManager with ChangeNotifier {
 
     // Create a reply port for this request
     final replyPort = ReceivePort();
-    final requestId = DateTime.now().microsecondsSinceEpoch;
+    final requestId =
+        DateTime.now().microsecondsSinceEpoch; // unique id, must be real time
 
     // Accumulate results from chunked responses
     final List<Task> tasks = [];
@@ -241,6 +297,8 @@ class TaskManager with ChangeNotifier {
       'id': requestId,
       'files': files,
       'taskFilter': taskFilter,
+      'tasksSettings': effectiveTasksSettings,
+      'autoDetectFormat': autoDetectTaskFormat,
       'todoOnly': todoOnly,
       'forDateOnly': forDateOnly,
       'replyPort': replyPort.sendPort,
@@ -280,6 +338,8 @@ class TaskManager with ChangeNotifier {
             f,
             fileNumber: i,
             taskFilter: taskFilter,
+            tasksSettings: effectiveTasksSettings,
+            autoDetectFormat: autoDetectTaskFormat,
           );
           final filtered =
               filterAndCollect(iterTasks, todoOnly, forDateOnly, allTags);
@@ -299,7 +359,7 @@ class TaskManager with ChangeNotifier {
   }
 
   Future<List<Task>> getTodayTasks() async {
-    return filterTasks(DateTime.now(), false);
+    return filterTasks(clock.now(), false);
   }
 
   Task? getTaskByFileAndOffset(String fileName, int fileOffset) {
@@ -319,14 +379,103 @@ class TaskManager with ChangeNotifier {
     return task;
   }
 
+  /// Sets [newStatus] the way Obsidian Tasks does when a status is picked:
+  /// done and cancelled dates per the Tasks settings, and the next occurrence
+  /// of a recurring task.
   Future setStatus(Task task, TaskStatus newStatus) async {
+    final origin = task.tasksTask;
+    if (origin != null && task.taskSource != null) {
+      final s = _settingsFor(task);
+      final lines = origin
+          .handleNewStatusWithRecurrenceInUsersOrder(
+              tasksStatusFor(newStatus, origin.status, s), s)
+          .map((t) => t.toFileLineString(s))
+          .toList();
+      await _replaceTaskLines(task, lines, s);
+      return;
+    }
+
+    // TaskNotes and tasks not read from a Markdown line.
     task.status = newStatus;
+    task.done = newStatus == TaskStatus.done ? clock.now() : null;
     if (task.taskSource != null) {
       var newTask = _manageRecurrentTask(task);
       var tasks2Save = newTask != null ? [newTask, task] : [task];
 
       await saveTasks(tasks2Save);
     }
+  }
+
+  /// What clicking a task's checkbox does in Obsidian Tasks: the next status
+  /// in the status cycle (Todo -> Done -> Todo, In progress -> Done, ...).
+  Future toggleTask(Task task) async {
+    final origin = task.tasksTask;
+    if (origin != null && task.taskSource != null) {
+      final s = _settingsFor(task);
+      final lines = origin
+          .toggleWithRecurrenceInUsersOrder(s)
+          .map((t) => t.toFileLineString(s))
+          .toList();
+      await _replaceTaskLines(task, lines, s);
+      return;
+    }
+    await setStatus(task,
+        task.status == TaskStatus.done ? TaskStatus.todo : TaskStatus.done);
+  }
+
+  /// Replaces [task]'s line in its file with [newLines] (none deletes it),
+  /// then re-reads the file and updates [task] in place to the line that
+  /// replaced it (with a next occurrence, the completed one). Refuses if the
+  /// line changed since it was read.
+  Future<void> _replaceTaskLines(
+      Task task, List<String> newLines, TasksSettings s) async {
+    final source = task.taskSource!;
+    final original = task.tasksTask!.originalMarkdown;
+    final file = storage.getFile(source.fileName);
+    final content = await file.readAsString();
+    final lines = content.split('\n');
+    String bare(String l) =>
+        l.endsWith('\r') ? l.substring(0, l.length - 1) : l;
+    var index = '\n'
+        .allMatches(
+            content.substring(0, source.offset.clamp(0, content.length)))
+        .length;
+    if (index >= lines.length || bare(lines[index]) != original) {
+      index = lines.indexWhere((l) => bare(l) == original);
+      if (index < 0) {
+        throw StateError(
+            'Task line changed in ${source.fileName} since it was read; reload and try again: $original');
+      }
+    }
+    final cr = lines[index].endsWith('\r') ? '\r' : '';
+    lines.replaceRange(index, index + 1, newLines.map((l) => '$l$cr'));
+    final newContent = lines.join('\n');
+    await file.writeAsString(newContent);
+    _replaceTasksOfFile(source.fileName, source.fileNumber, newContent);
+
+    if (newLines.isNotEmpty) {
+      final primary =
+          newLines.length == 2 && !s.recurrenceOnNextLine ? index + 1 : index;
+      var lineStart = 0;
+      for (var i = 0; i < primary; i++) {
+        lineStart += lines[i].length + 1;
+      }
+      final lineEnd = lineStart + lines[primary].length;
+      for (final t in _tasks) {
+        final o = t.taskSource;
+        if (o != null &&
+            o.fileName == source.fileName &&
+            o.offset >= lineStart &&
+            o.offset <= lineEnd) {
+          final depth = task.depth, parent = task.parentTaskId;
+          task.update(t);
+          task.depth = depth;
+          task.parentTaskId = parent;
+          break;
+        }
+      }
+    }
+    notifyListeners();
   }
 
   Future removeFromToday(Task task) async {
@@ -337,14 +486,14 @@ class TaskManager with ChangeNotifier {
   }
 
   Future scheduleForToday(Task task) async {
-    task.scheduled = DateTime.now();
+    task.scheduled = clock.now();
     if (task.taskSource != null) {
       await saveTask(task);
     }
   }
 
   Future scheduleForTomorrow(Task task) async {
-    task.scheduled = DateTime.now().add(const Duration(days: 1));
+    task.scheduled = clock.now().add(const Duration(days: 1));
     if (task.taskSource != null) {
       await saveTask(task);
     }
@@ -386,26 +535,62 @@ class TaskManager with ChangeNotifier {
 
     await file.writeAsString(newContent);
 
-    var updatedTasks = Parser.parseTasks(source.fileName, newContent,
-        fileNumber: source.fileNumber, taskFilter: _taskFilter);
+    _replaceTasksOfFile(source.fileName, source.fileNumber, newContent);
+    notifyListeners();
+  }
+
+  /// Re-reads the tasks of one file from [content], keeping their position.
+  void _replaceTasksOfFile(String fileName, int fileNumber, String content) {
+    var updatedTasks = Parser.parseTasks(fileName, content,
+        fileNumber: fileNumber,
+        taskFilter: _taskFilter,
+        tasksSettings: effectiveTasksSettings,
+        autoDetectFormat: autoDetectTaskFormat);
 
     var indexOfFirstTaskFromFile =
-        _tasks.indexWhere((val) => val.taskSource!.fileName == source.fileName);
+        _tasks.indexWhere((val) => val.taskSource!.fileName == fileName);
     if (indexOfFirstTaskFromFile == -1) {
       indexOfFirstTaskFromFile = 0;
     } else {
-      _tasks.removeWhere((val) => val.taskSource!.fileName == source.fileName);
+      _tasks.removeWhere((val) => val.taskSource!.fileName == fileName);
     }
 
     _addFilteredTasks(_tasks, updatedTasks, todoOnly, forDateOnly,
         position: indexOfFirstTaskFromFile);
-    notifyListeners();
   }
 
+  /// Writes [task]. A task read from a Markdown line gets only its changed
+  /// fields written, the way Obsidian Tasks writes them; with [viaEditor] the
+  /// way Tasks' Create or edit task modal writes them (see
+  /// linesForChangedTask). A new Markdown task ([filePath] set) is written
+  /// like the modal's new task.
   Future saveTask(Task task,
       {String? filePath,
       String? saveMarker,
-      bool dataViewDefaultMarkdownFormat = false}) async {
+      bool dataViewDefaultMarkdownFormat = false,
+      bool viaEditor = false}) async {
+    final origin = task.tasksTask;
+    final isTaskNote = task.taskSource?.type == TaskType.taskNote;
+    if (origin != null && filePath == null && task.taskSource != null) {
+      final s = _settingsFor(task);
+      final lines = linesForChangedTask(task, origin, s,
+          viaEditor: viaEditor,
+          allTasks:
+              _tasks.map((t) => t.tasksTask).whereType<TasksTask>().toList());
+      await _replaceTaskLines(task, lines, s);
+      return null;
+    }
+    if (filePath != null && !isTaskNote && task.taskSource == null) {
+      var s = effectiveTasksSettings;
+      if (dataViewDefaultMarkdownFormat) s = s.copyWith(taskFormat: 'dataview');
+      final lines = linesForChangedTask(task, blankTasksTask(s), s,
+          viaEditor: true,
+          baseline: TasksTask(),
+          allTasks:
+              _tasks.map((t) => t.tasksTask).whereType<TasksTask>().toList());
+      return await saveTasks([task],
+          filePath: filePath, saveMarker: saveMarker, lines: lines);
+    }
     return await saveTasks([task],
         filePath: filePath,
         saveMarker: saveMarker,
@@ -415,31 +600,20 @@ class TaskManager with ChangeNotifier {
   Future saveTasks(List<Task> tasks,
       {String? filePath,
       String? saveMarker,
-      bool dataViewDefaultMarkdownFormat = false}) async {
+      bool dataViewDefaultMarkdownFormat = false,
+      List<String>? lines}) async {
     var fileIndex = filePath == null ? tasks[0].taskSource!.fileNumber : 0;
     var content = await TaskSaver(storage).saveTasks(tasks,
         filePath: filePath,
         dateTemplate: dateTemplate,
         dataViewDefaultMarkdownFormat: dataViewDefaultMarkdownFormat,
         taskFilter: _taskFilter,
-        saveMarker: saveMarker);
+        saveMarker: saveMarker,
+        lines: lines);
 
     if (content != null) {
       var fileName = filePath ?? tasks[0].taskSource!.fileName;
-
-      var updatedTasks = Parser.parseTasks(fileName, content,
-          fileNumber: fileIndex, taskFilter: _taskFilter);
-
-      var indexOfFirstTaskFromFile =
-          _tasks.indexWhere((val) => val.taskSource!.fileName == fileName);
-      if (indexOfFirstTaskFromFile == -1) {
-        indexOfFirstTaskFromFile = 0;
-      } else {
-        _tasks.removeWhere((val) => val.taskSource!.fileName == fileName);
-      }
-
-      _addFilteredTasks(_tasks, updatedTasks, todoOnly, forDateOnly,
-          position: indexOfFirstTaskFromFile);
+      _replaceTasksOfFile(fileName, fileIndex, content);
     }
     notifyListeners();
   }
@@ -458,7 +632,7 @@ class TaskManager with ChangeNotifier {
       var newTask = Task(task.description,
           status: TaskStatus.todo,
           priority: task.priority,
-          created: DateTime.now(),
+          created: clock.now(),
           scheduled: nextScheduledDate,
           scheduledTime: task.scheduledTime,
           recurranceRule: task.recurrenceRule,

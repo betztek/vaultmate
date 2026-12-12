@@ -1,5 +1,6 @@
 import 'dart:isolate';
 import 'package:logger/logger.dart';
+import 'package:obsi/src/core/tasks/obsidian_tasks/tasks_settings.dart';
 import 'package:obsi/src/core/tasks/parsers/parser.dart';
 import 'package:obsi/src/core/tasks/task.dart';
 import 'package:obsi/src/core/tasks/task_manager.dart';
@@ -58,6 +59,10 @@ void _taskWorkerEntry(SendPort mainSendPort) async {
         final int id = message['id'] as int;
         final List<dynamic> files = message['files'] as List<dynamic>;
         final String taskFilter = message['taskFilter'] as String;
+        final TasksSettings? tasksSettings =
+            message['tasksSettings'] as TasksSettings?;
+        final bool autoDetectFormat =
+            message['autoDetectFormat'] as bool? ?? true;
         final bool todoOnly = message['todoOnly'] as bool;
         final DateTime? forDateOnly = message['forDateOnly'] as DateTime?;
         final SendPort replyPort = message['replyPort'] as SendPort;
@@ -67,7 +72,10 @@ void _taskWorkerEntry(SendPort mainSendPort) async {
           for (final dynamic file in files) {
             try {
               final iterTasks = await Parser.readTasks(file,
-                  fileNumber: fileIndex, taskFilter: taskFilter);
+                  fileNumber: fileIndex,
+                  taskFilter: taskFilter,
+                  tasksSettings: tasksSettings,
+                  autoDetectFormat: autoDetectFormat);
               final Set<String> tags = <String>{};
               final filteredTasks =
                   filterAndCollect(iterTasks, todoOnly, forDateOnly, tags);

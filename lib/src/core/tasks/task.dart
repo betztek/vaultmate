@@ -1,3 +1,4 @@
+import 'package:obsi/src/core/tasks/obsidian_tasks/tasks_task.dart';
 import 'package:obsi/src/core/tasks/task_source.dart';
 
 enum TaskStatus { todo, done, inprogress, cancelled }
@@ -31,14 +32,29 @@ class Task implements Comparable<Task> {
   /// depth == 0. Same derived, non-persisted nature as [depth].
   int? parentTaskId;
 
+  /// The task as Obsidian Tasks read it from the file (null for new tasks and
+  /// TaskNotes). Changes are written back through it so the line stays in
+  /// Tasks' format (see tasks_bridge.dart). Not part of equals().
+  TasksTask? tasksTask;
+
+  /// The Tasks task format [tasksTask] was read in (`tasksPluginEmoji` or
+  /// `dataview`), so changes are written in the same format.
+  String? tasksFormat;
+
   bool get changed => _changed;
 
   String? get description => _description;
   set description(String? val) {
     _changed = true;
     _description = val;
+    typedDescription = val;
     _parseTags();
   }
+
+  /// The description as last set, before hashtags were split off, so a save
+  /// can keep typed tags where the user typed them. Null if not set since
+  /// the task was read.
+  String? typedDescription;
 
   List<String> get tags => List.unmodifiable(_tags);
   set tags(List<String> val) {
@@ -152,6 +168,36 @@ class Task implements Comparable<Task> {
     _parseTags();
   }
 
+  /// A task whose description and tags are already separated (no hashtag
+  /// parsing), as derived from a Tasks task.
+  Task.fromParts(
+    String description,
+    List<String> tags, {
+    TaskStatus status = TaskStatus.todo,
+    TaskPriority priority = TaskPriority.normal,
+    DateTime? created,
+    DateTime? done,
+    DateTime? cancelled,
+    DateTime? due,
+    DateTime? scheduled,
+    bool scheduledTime = false,
+    DateTime? start,
+    this.taskSource,
+    String? recurrenceRule,
+    this.tasksTask,
+  })  : _description = description,
+        _tags = List.of(tags),
+        _status = status,
+        _priority = priority,
+        _created = created,
+        _done = done,
+        _cancelled = cancelled,
+        _due = due,
+        _scheduled = scheduled,
+        _start = start,
+        _scheduledTime = scheduledTime,
+        _recurrenceRule = recurrenceRule;
+
   @override
   String toString() {
     return "Status: $status\nDescription: $description\nSource: $taskSource";
@@ -205,6 +251,10 @@ class Task implements Comparable<Task> {
     _scheduled = task._scheduled;
     _scheduledTime = task._scheduledTime;
     taskSource = task.taskSource;
+    tasksTask = task.tasksTask;
+    tasksFormat = task.tasksFormat;
+    _recurrenceRule = task._recurrenceRule;
+    typedDescription = null;
     // createdDateMarker = task.createdDateMarker;
     // scheduledDateMarker = task.scheduledDateMarker;
     _changed = true;

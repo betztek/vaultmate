@@ -168,6 +168,7 @@ class TaskEditorCubit extends Cubit<TaskEditorState> {
         saveMarker: saveMarker,
         dataViewDefaultMarkdownFormat:
             SettingsController.getInstance().dataViewDefaultMarkdownFormat,
+        viaEditor: true,
       );
 
       if (context.mounted) {

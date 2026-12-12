@@ -1,0 +1,79 @@
+{
+  "divergences": [
+    {
+      "id": "edit-create-from-checkbox-without-filter",
+      "reason": "Tasks' modal can turn any line into a task; VaultMate only lists lines Tasks treats as tasks, so there is nothing to open in the editor.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "edit-create-from-checkbox-without-filter-created",
+      "reason": "Tasks' modal can turn any line into a task; VaultMate only lists lines Tasks treats as tasks, so there is nothing to open in the editor.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "edit-create-from-list-item",
+      "reason": "Tasks' modal can turn any line into a task; VaultMate only lists lines Tasks treats as tasks, so there is nothing to open in the editor.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "edit-create-from-plain-text",
+      "reason": "Tasks' modal can turn any line into a task; VaultMate only lists lines Tasks treats as tasks, so there is nothing to open in the editor.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "edit-on-completion",
+      "reason": "The VaultMate editor has no On completion field.",
+      "issue": "#12"
+    },
+    {
+      "id": "parse-invalid-date",
+      "reason": "VaultMate shows an impossible date (📅 2026-02-30) as no date; the line is kept unchanged on write.",
+      "issue": "DECISIONS.md #16"
+    },
+    {
+      "id": "parse-reminder-time-in-description",
+      "reason": "VaultMate shows (@10:30) and a leading 09:15 as the task's time, not as description text; the line is unchanged.",
+      "issue": "DECISIONS.md #12"
+    },
+    {
+      "id": "set-status-done-keeps-existing-done-date",
+      "reason": "VaultMate's status picker has four statuses; a custom Done status ([d]) is written as [x].",
+      "issue": "#11"
+    },
+    {
+      "id": "set-status-unknown-symbol",
+      "reason": "VaultMate's status picker has four statuses; an unregistered symbol ([?]) can't be picked.",
+      "issue": "#11"
+    },
+    {
+      "id": "toggle-global-filter-missing",
+      "reason": "Tasks' toggle command works on any line; VaultMate only lists lines Tasks treats as tasks, so there is no checkbox to tap.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "toggle-global-filter-missing-undone",
+      "reason": "Tasks' toggle command works on any line; VaultMate only lists lines Tasks treats as tasks, so there is no checkbox to tap.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "toggle-global-filter-missing-unknown-status",
+      "reason": "Tasks' toggle command works on any line; VaultMate only lists lines Tasks treats as tasks, so there is no checkbox to tap.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "toggle-list-item-becomes-checkbox",
+      "reason": "Tasks' toggle command works on any line; VaultMate only lists lines Tasks treats as tasks, so there is no checkbox to tap.",
+      "issue": "DECISIONS.md #14"
+    },
+    {
+      "id": "toggle-on-completion-delete-non-recurring",
+      "reason": "Tapping the checkbox removes the line, as clicking a checkbox in Tasks does; Tasks' toggle command leaves an empty line.",
+      "issue": "DECISIONS.md #15"
+    },
+    {
+      "id": "toggle-plain-line-becomes-checkbox",
+      "reason": "Tasks' toggle command works on any line; VaultMate only lists lines Tasks treats as tasks, so there is no checkbox to tap.",
+      "issue": "DECISIONS.md #14"
+    }
+  ]
+}
