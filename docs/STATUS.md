@@ -23,6 +23,7 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 
 ## Owner
 
+- Enable GitHub Actions on the fork so Fork CI runs (forks start with Actions off): betztek/vaultmate → Actions tab → "I understand my workflows, go ahead and enable them". Then PR #14 gets its `ci-ok` and can merge.
 - Try the Tasks-compliant build on your vault before relying on it (it changes what VaultMate
   writes): tick a recurring task, edit a task with tags, add a task. Compare with Obsidian.
   Rollback: revert the integration PR on `jb`. What changed: `docs/parity/GAP-REPORT.md`,
