@@ -1,0 +1,6 @@
+repo: https://github.com/betztek/Tasks-parity
+ref: main
+commit: 267d93e145ed9dedab00d3648c83af62740f0296
+tasks_version: 8.6.0
+tasks_commit: d37646b67cae0329234e73cbd3478661da2383af
+schema_version: 1
