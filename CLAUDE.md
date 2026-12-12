@@ -65,8 +65,8 @@ Two flows, by where the work is going (owner, 2026-12-11):
 - Upstream to Vankir (`feat/*`): the owner opens those PRs in the GitHub UI. Claude pushes the branch
   and drafts the PR title and description (what changed, why, linked issue, how it was tested, any
   constitution deviation called out). Claude never opens a PR against `Vankir/vaultmate`.
-- No CI on the fork yet (betztek/vaultmate#5), so the owner's approval is the only gate. Once a
-  workflow defines a `ci-ok` job, merge only with `ci-ok` green on the PR's current head.
+- Fork CI: `.github/workflows/fork-ci.yml` (on `jb` only, never in `feat/*`). Merge only with
+  `ci-ok` green on the PR's current head; pending is not green.
 - Commit messages: `feat:` / `fix:` / `chore:` / `docs:` (constitution, RELEASE_PROCESS.md). Keep the
   `Claude-Session:` trailer on `jb`-bound commits; drop it from upstream-bound ones if the owner asks.
 

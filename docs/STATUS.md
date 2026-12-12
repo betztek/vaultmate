@@ -6,7 +6,7 @@ Updated: 2026-12-12
 
 `jb` is the default branch (owner, 2026-12-11). `main` fast-forwarded to upstream 995a00a (1.9.0,
 includes PR #64, the fix for upstream #63) on 2026-12-11 and merged into `jb` on 2026-12-12.
-No CI on the fork. Parity work tracked in fork issues #2–#6.
+Fork CI: `.github/workflows/fork-ci.yml` (`ci-ok`) on PRs into `jb`. Parity work tracked in fork issues #2–#6.
 
 Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / Dart 3.12.2): 773 passed, 3 skipped
 (`test/src/screens/inbox_tasks/main_messages_test.dart`, marked `skip: true` upstream), 0 failed.
@@ -15,7 +15,6 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 
 - [ ] Owner check on a device (see Owner).
 - [ ] Custom statuses in the status picker (#11); On completion field in the editor (#12).
-- [ ] Fork CI (#5): `flutter test` on PRs into `jb`, aggregate `ci-ok` job.
 - [ ] Injectable clock (#2): done for `lib/src/core/tasks` and the done date; screens' "today" filters still use `DateTime.now()`.
 
 ## Blocked
@@ -34,6 +33,8 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 - (none yet)
 
 ## Done (recent)
+
+- 2026-12-12 Fork CI (#5): `fork-ci.yml` on `jb` only, parity suites then full suite, `ci-ok` aggregate.
 
 - 2026-12-12 VaultMate reads and writes task lines through the Tasks port (parser, saver, checkbox, status, editor), with Tasks settings from the vault's `data.json`. Parity: 25/207 before, 199/214 after; the 15 left are listed (`test/parity/expected-divergences.json`). Goldens from Tasks-parity 817ee98 (Tasks 8.7.0).
 

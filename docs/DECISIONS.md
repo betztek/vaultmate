@@ -127,3 +127,7 @@ question, decision, reasoning. Reverse any of them by saying which number.
 
 24. **Formatting.** New files are `dart format`ted; existing upstream files keep their
     formatting and only carry the actual change, so upstream merges into `jb` stay clean.
+
+25. **Fork CI placement (#5).** On `jb`, not fork `main` as #5 suggested: `main` is now a pure
+    upstream mirror (no commits of its own), and `feat/*` branches are cut from `main`, so a
+    workflow on `jb` never reaches an upstream PR. Triggers: PRs into `jb`, pushes to `jb`.
