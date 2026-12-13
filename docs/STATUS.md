@@ -23,11 +23,17 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 
 ## Owner
 
-- Enable GitHub Actions on the fork so Fork CI runs (forks start with Actions off): betztek/vaultmate → Actions tab → "I understand my workflows, go ahead and enable them". Then PR #14 gets its `ci-ok` and can merge.
-- Try the Tasks-compliant build on your vault before relying on it (it changes what VaultMate
-  writes): tick a recurring task, edit a task with tags, add a task. Compare with Obsidian.
-  Rollback: revert the integration PR on `jb`. What changed: `docs/parity/GAP-REPORT.md`,
-  `docs/DECISIONS.md` #8–23.
+- Test the Tasks-compliant build on your vault before relying on it (it changes what VaultMate
+  writes). Get the APK: open the PR (or a `jb` commit) on GitHub → Checks → Fork CI → Summary →
+  Artifacts → `vaultmate-jb-<sha>` (a zip; open it in Files and tap `app-debug.apk`; allow
+  "install unknown apps" for your browser/Files once). It installs as **VaultMate JB** next to
+  the store app. In VaultMate JB: grant storage, pick the vault, set the same global filter.
+  Turn off background monitoring and don't use the store app's widget while testing (both apps
+  write the same files). Back up the vault or note a test file first. Then: tick a recurring
+  task, untick it, tick an in-progress `[/]` task, edit a task with tags, change a due date with
+  a swipe, add a task; after each, compare the line in Obsidian with what Tasks would write.
+  Rollback: uninstall VaultMate JB; revert PR #13 on `jb` if the code is wrong. What changed:
+  `docs/parity/GAP-REPORT.md`, `docs/DECISIONS.md` #8–25.
 
 ## Dead ends
 

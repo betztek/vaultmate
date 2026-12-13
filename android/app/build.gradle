@@ -59,6 +59,7 @@ android {
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        manifestPlaceholders = [appLabel: "VaultMate"]
     }
 
     signingConfigs {
@@ -73,6 +74,13 @@ android {
     }
 
     buildTypes {
+        // Fork (jb) test builds: install next to the store app, under its own
+        // name, so testing never replaces it or its settings.
+        debug {
+            applicationIdSuffix ".jb"
+            versionNameSuffix "-jb"
+            manifestPlaceholders = [appLabel: "VaultMate JB"]
+        }
         release {
             // KV: Disable resource shrinking and minification because of the issue with ic_notification which is remmoved in this mode and application hangs on startup.
             shrinkResources false
