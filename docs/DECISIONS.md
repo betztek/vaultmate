@@ -127,3 +127,13 @@ question, decision, reasoning. Reverse any of them by saying which number.
 
 24. **Formatting.** New files are `dart format`ted; existing upstream files keep their
     formatting and only carry the actual change, so upstream merges into `jb` stay clean.
+
+25. **Fork CI placement (#5).** On `jb`, not fork `main` as #5 suggested: `main` is now a pure
+    upstream mirror (no commits of its own), and `feat/*` branches are cut from `main`, so a
+    workflow on `jb` never reaches an upstream PR. Triggers: PRs into `jb`, pushes to `jb`.
+
+26. **Test builds.** Fork CI also builds a debug APK (arm64) per PR/push. The debug build type
+    gets `applicationIdSuffix ".jb"` and the label "VaultMate JB", so it installs next to the
+    store app instead of replacing it (a debug-signed APK can't update a store install anyway).
+    Debug, not release: there's no signing key on CI, and debug unlocks premium via
+    `kDebugMode`, which is what upstream's own test build does on purpose.
