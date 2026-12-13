@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 ## Now
 
@@ -23,23 +23,32 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 
 ## Owner
 
+- One-time, signed releases: add the repo secret `VAULTMATE_JB_SIGNING` (GitHub → betztek/vaultmate
+  → Settings → Secrets and variables → Actions → New repository secret; value = the whole text of
+  `vaultmate-jb-signing/github-secret-VAULTMATE_JB_SIGNING.txt` in the project files). Save
+  `vaultmate-jb-signing/` (key, password, fingerprints) in your password manager and offline; losing it
+  means no more updates. Then uninstall the old debug VaultMate JB once (different key), and install
+  from https://github.com/betztek/vaultmate/releases/latest/download/vaultmate-jb.apk (allow "install
+  unknown apps" for the browser once). Later builds install as updates from the same link.
 - Test the Tasks-compliant build on your vault before relying on it (it changes what VaultMate
-  writes). Get the APK: open the PR (or a `jb` commit) on GitHub → Checks → Fork CI → Summary →
-  Artifacts → `vaultmate-jb-<sha>` (a zip; open it in Files and tap `app-debug.apk`; allow
-  "install unknown apps" for your browser/Files once). It installs as **VaultMate JB** next to
+  writes). Get the APK from the link above (a PR's build: PR → Checks → Fork CI → Summary →
+  Artifacts → `vaultmate-jb-<version>`, a zip with `vaultmate-jb.apk`). It installs as **VaultMate JB** next to
   the store app. In VaultMate JB: grant storage, pick the vault, set the same global filter.
   Turn off background monitoring and don't use the store app's widget while testing (both apps
   write the same files). Back up the vault or note a test file first. Then: tick a recurring
   task, untick it, tick an in-progress `[/]` task, edit a task with tags, change a due date with
   a swipe, add a task; after each, compare the line in Obsidian with what Tasks would write.
-  Rollback: uninstall VaultMate JB; revert PR #13 on `jb` if the code is wrong. What changed:
-  `docs/parity/GAP-REPORT.md`, `docs/DECISIONS.md` #8–25.
+  Rollback: uninstall VaultMate JB, or install an older release from the Releases page (Android
+  refuses a lower version over a newer one, so uninstall first); revert PR #13 on `jb` if the code
+  is wrong. What changed: `docs/parity/GAP-REPORT.md`, `docs/DECISIONS.md` #8–25.
 
 ## Dead ends
 
 - (none yet)
 
 ## Done (recent)
+
+- 2026-12-13 Signed releases: every push to `jb` publishes `vaultmate-jb.apk` (release-signed, versionCode = commit count) as a GitHub Release; PR builds signed with the same key. `docs/DECISIONS.md` #27–32.
 
 - 2026-12-12 Fork CI (#5): `fork-ci.yml` on `jb` only, parity suites then full suite, `ci-ok` aggregate.
 
