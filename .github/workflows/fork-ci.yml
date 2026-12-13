@@ -1,6 +1,6 @@
 # Fork-only CI for betztek/vaultmate (#5): tests on PRs into jb and pushes to
 # jb. Lives on jb only; upstream-bound feat/* branches are cut from main and
-# never carry it. No secrets.
+# never carry it. Secret: VAULTMATE_JB_SIGNING (signing key, apk job only).
 name: Fork CI
 
 on:
@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: fork-ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a jb push mid-release; PR runs may be superseded.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -32,12 +33,24 @@ jobs:
       - name: Full test suite
         run: flutter test
 
-  # Debug APK of this commit for testing on a phone. Installs next to the
-  # store app as "VaultMate JB" (applicationId com.scanworks.obsi.jb).
+  # Release-signed APK of this commit: "VaultMate JB" (applicationId
+  # com.scanworks.obsi.jb), installs next to the store app. Signed with the
+  # fork's own upload key (repo secret VAULTMATE_JB_SIGNING: base64 .tar.gz of
+  # upload.jks + password.txt), so PR builds and releases update each other.
+  # versionCode = commits on HEAD (jb is never rebased, so it only grows).
   apk:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    env:
+      # Certificate SHA-256 of the upload key; a build signed with anything
+      # else fails here instead of shipping.
+      EXPECTED_CERT_SHA256: 8d3c32e46487456540a98eddb824c7e6ed7a9762789dc991e3aa1d6dae93f5c8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -46,13 +59,92 @@ jobs:
         with:
           flutter-version: '3.44.7'
           cache: true
+      - name: Signing key
+        env:
+          VAULTMATE_JB_SIGNING: ${{ secrets.VAULTMATE_JB_SIGNING }}
+        run: |
+          if [ -z "$VAULTMATE_JB_SIGNING" ]; then
+            echo "::error::Repo secret VAULTMATE_JB_SIGNING is not set (see docs/STATUS.md, Owner)."
+            exit 1
+          fi
+          dir="$RUNNER_TEMP/jb-signing"
+          mkdir -p "$dir"
+          printf '%s' "$VAULTMATE_JB_SIGNING" | base64 -d | tar -C "$dir" -xzf -
+          echo "::add-mask::$(cat "$dir/password.txt")"
+          echo "VAULTMATE_JB_KEYSTORE=$dir/upload.jks" >> "$GITHUB_ENV"
+          echo "VAULTMATE_JB_KEYSTORE_PASSWORD=$(cat "$dir/password.txt")" >> "$GITHUB_ENV"
+      - name: Version
+        id: meta
+        run: |
+          name=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          code=$(git rev-list --count HEAD)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "version=$name-jb.$code" >> "$GITHUB_OUTPUT"
+      # Same as the jb debug build and upstream's build-test-apk.yml: premium
+      # unlocked. Done on the runner only; the source stays upstream's.
+      - name: Unlock premium (as in debug builds)
+        run: |
+          f=lib/src/core/subscription/subscription_manager.dart
+          perl -0pi -e 's/(_debugUnlockPremium\s*=\s*)kDebugMode/${1}true/' "$f"
+          perl -0ne 'exit(/_debugUnlockPremium\s*=\s*true;/ ? 0 : 1)' "$f"
       - run: flutter pub get
-      - run: flutter build apk --debug --target-platform android-arm64
+      - name: Build
+        run: |
+          flutter build apk --release --target-platform android-arm64 \
+            --build-name "${{ steps.meta.outputs.name }}" --build-number "${{ steps.meta.outputs.code }}"
+          mkdir -p dist
+          mv build/app/outputs/flutter-apk/app-release.apk dist/vaultmate-jb.apk
+      - name: Verify signature and version
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs dist/vaultmate-jb.apk | tee certs.txt
+          got=$(grep -m1 'certificate SHA-256 digest' certs.txt | awk '{print $NF}')
+          test "$got" = "$EXPECTED_CERT_SHA256" || { echo "::error::signed with $got"; exit 1; }
+          "$bt/aapt2" dump badging dist/vaultmate-jb.apk > badging.txt
+          head -1 badging.txt
+          grep -q "name='com.scanworks.obsi.jb'" badging.txt
+          grep -q "versionCode='${{ steps.meta.outputs.code }}'" badging.txt
+          grep -q "versionName='${{ steps.meta.outputs.version }}'" badging.txt
+          (cd dist && sha256sum vaultmate-jb.apk | tee vaultmate-jb.apk.sha256)
       - uses: actions/upload-artifact@v4
         with:
-          name: vaultmate-jb-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: vaultmate-jb-${{ steps.meta.outputs.version }}
+          path: dist/
           retention-days: 14
+
+  # Each push to jb publishes a GitHub Release with the signed APK. Stable
+  # link to the newest: releases/latest/download/vaultmate-jb.apk
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/jb'
+    needs: [test, apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vaultmate-jb-${{ needs.apk.outputs.version }}
+          path: dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.apk.outputs.version }}
+        run: |
+          cat > notes.md <<EOF
+          VaultMate JB \`$TAG\` from \`jb\` @ ${GITHUB_SHA::7}.
+
+          Install or update on Android: tap **vaultmate-jb.apk** below.
+          Always-newest link: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/vaultmate-jb.apk
+
+          Signing certificate SHA-256: \`8D:3C:32:E4:64:87:45:65:40:A9:8E:DD:B8:24:C7:E6:ED:7A:97:62:78:9D:C9:91:E3:AA:1D:6D:AE:93:F5:C8\`
+          EOF
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "VaultMate JB $TAG" --notes-file notes.md --latest
+          fi
 
   # Single required check: green only if every job above passed.
   ci-ok:

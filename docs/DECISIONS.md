@@ -137,3 +137,37 @@ question, decision, reasoning. Reverse any of them by saying which number.
     store app instead of replacing it (a debug-signed APK can't update a store install anyway).
     Debug, not release: there's no signing key on CI, and debug unlocks premium via
     `kDebugMode`, which is what upstream's own test build does on purpose.
+
+## 2026-12-13 (signed releases)
+
+27. **Signed releases from `jb`.** Each push to `jb` publishes a GitHub Release with a
+    release-signed APK (`release` job in `fork-ci.yml`, after `test` and `apk` pass). Asset name
+    is always `vaultmate-jb.apk`, so `releases/latest/download/vaultmate-jb.apk` is a stable
+    "newest build" link (also what Obtainium needs). Tag and versionName: `<pubspec name>-jb.<code>`,
+    e.g. `1.9.0-jb.161`; no `v` prefix, so upstream's `v*` tag workflows never match.
+
+28. **versionCode = `git rev-list --count HEAD`**, not the run number. `jb` is never rebased, so it
+    only grows; it's reproducible from the commit and survives workflow renames. A merge commit
+    always counts more than the PR head it merges, so a PR build can be replaced by the release.
+    Edge: a long PR branch can count higher than the next `jb` release; that release then can't
+    install over it until the PR merges. Already above upstream's 118.
+
+29. **PR builds are release-signed too** (the `apk` job replaced the debug APK). A debug-signed
+    PR build can't update a release-signed install, so testing a PR would mean uninstalling and
+    losing the app's settings each time. Premium is unlocked on the runner by setting
+    `_debugUnlockPremium = true` (what upstream's `build-test-apk.yml` does), so the release build
+    behaves like the debug build the owner tested; the source on `jb` stays upstream's.
+
+30. **Key.** One RSA 4096 upload key (PKCS12, alias `upload`, valid to 2054), usable later as the
+    Play App Signing upload key. Generic subject (`CN=VaultMate JB`), no personal data, since the
+    certificate ships in every APK. CI checks the certificate SHA-256 against a pinned value and
+    the package/version with `aapt2`, so a build signed with anything else never ships.
+
+31. **One secret, set by the owner.** Sessions can't reach the Actions secrets API (the proxy
+    refuses `actions/secrets`), so the owner sets it in the GitHub UI. To make that one paste on a
+    phone, the secret `VAULTMATE_JB_SIGNING` is base64 of a .tar.gz holding `upload.jks` and
+    `password.txt`, instead of the usual 3–4 separate secrets. The key is never committed, also
+    not encrypted: the repo is public and history is permanent.
+
+32. **arm64 only**, as the debug build was: every current phone, a third of the size of a
+    universal APK. Revisit if a 32-bit device needs it.

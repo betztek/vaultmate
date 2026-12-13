@@ -31,6 +31,11 @@ if (keystorePropertiesFile.exists()) {
 }
 //KV: end - added for release
 
+// Fork (jb): signed "VaultMate JB" release builds on CI. fork-ci.yml sets
+// VAULTMATE_JB_KEYSTORE (path) and VAULTMATE_JB_KEYSTORE_PASSWORD; without
+// them the release build is upstream's, unchanged.
+def jbKeystore = System.getenv('VAULTMATE_JB_KEYSTORE')
+
 android {
     namespace "com.scanworks.obsi"
     compileSdk flutter.compileSdkVersion
@@ -71,6 +76,14 @@ android {
                 storePassword keystoreProperties['storePassword']
             }
         }
+        if (jbKeystore) {
+            jb {
+                storeFile file(jbKeystore)
+                storePassword System.getenv('VAULTMATE_JB_KEYSTORE_PASSWORD')
+                keyAlias 'upload'
+                keyPassword System.getenv('VAULTMATE_JB_KEYSTORE_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
@@ -87,7 +100,14 @@ android {
             minifyEnabled false
             // Use release signing only when key.properties is present (local builds) and not on CI.
             // On CI (CI=true), the release bundle will be unsigned and later signed in the pipeline.
-            if (keystorePropertiesFile.exists() && !System.getenv('CI')) {
+            if (jbKeystore) {
+                // Same app id and name as the jb debug build, so it installs
+                // next to the store app. versionName e.g. 1.9.0-jb.160.
+                applicationIdSuffix ".jb"
+                versionNameSuffix "-jb.${flutterVersionCode}"
+                manifestPlaceholders += [appLabel: "VaultMate JB"]
+                signingConfig signingConfigs.jb
+            } else if (keystorePropertiesFile.exists() && !System.getenv('CI')) {
                 signingConfig signingConfigs.release
             }
         }
