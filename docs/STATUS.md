@@ -17,6 +17,24 @@ Test baseline (`jb` with the Tasks port wired in, 2026-12-12, Flutter 3.44.7 / D
 - [ ] Custom statuses in the status picker (#11); On completion field in the editor (#12).
 - [ ] Injectable clock (#2): done for `lib/src/core/tasks` and the done date; screens' "today" filters still use `DateTime.now()`.
 
+### Features
+
+- [ ] Date variables in the new-tasks file name (owner, 2026-12-22): the owner puts month and year in the
+      name to keep files short, and must edit the setting every month.
+  - Now: "File name for adding new tasks" (`tasksFile`) is used literally, at `app.dart:74` (widget add),
+    `inbox_tasks.dart:540` (+ button) and `obsi_chat_bubble.dart:157` (AI assistant), so braces would end up
+    in the name. A separate setting, "File Path Pattern", already expands `{vault}` and `{yyyy-MM}`-style
+    dates (`_formatFilePathPattern`, `task_editor_cubit.dart:389`), but only after tapping "Change file" in
+    the editor.
+  - Proposal: move that formatter into a shared helper and use it for `tasksFile` at all three places, with
+    the same `{yyyy-MM}` syntax. Resolve when the task is saved, using `clock.now()` (#2). Names without
+    braces behave as today.
+  - Check: a new month's file is created on the first save, but Android's `create()` doesn't make missing
+    folders (`{yyyy}/{MM}.md`); an invalid pattern must not write to a wrong file; settings should preview
+    the resolved name.
+  - Done when: with `Tasks {yyyy-MM}.md` set, adding a task from each of the three places on either side of
+    a month change writes to that month's file. Proof: new tests that pin the clock, then `flutter test`.
+
 ## Blocked
 
 - (none)
